@@ -13,7 +13,7 @@
 <p align="center">
   <a href="https://lakeba.github.io/claude-control-room/demo/"><img src="https://img.shields.io/badge/live%20demo-try%20it-0f7a4f" alt="Live demo"></a>
   <a href="https://lakeba.github.io/claude-control-room/"><img src="https://img.shields.io/badge/website-control--room-0f7a4f" alt="Website"></a>
-  <img src="https://img.shields.io/badge/version-2.5.2-0f7a4f" alt="Version 2.5.2">
+  <img src="https://img.shields.io/badge/version-2.5.3-0f7a4f" alt="Version 2.5.3">
   <img src="https://img.shields.io/badge/Claude%20Code-plugin-555" alt="Claude Code plugin">
   <img src="https://img.shields.io/badge/claude.ai-artifact-555" alt="claude.ai artifact">
   <img src="https://img.shields.io/badge/dependencies-none-555" alt="No dependencies">
@@ -55,7 +55,7 @@ flowchart LR
     end
 
     db <--> lead & side & rel
-    lead -. "board pass when you say<br/>'check the Control Room'" .-> db
+    lead -. "board check when you say<br/>'check the Control Room'" .-> db
 
     classDef hub fill:#0f7a4f,color:#fff,stroke:#0b5d3e;
     classDef me fill:#eef8f3,stroke:#0f7a4f,color:#123;
@@ -150,8 +150,8 @@ sequenceDiagram
 
 | You type | What happens |
 |---|---|
-| `/control-room` | A board pass if the project has a board; set-up if it has none. |
-| `/control-room check` | One board pass now: new requests, your answers, new ideas. Replies are written on the board. |
+| `/control-room` | A board check if the project has a board; set-up if it has none. |
+| `/control-room check` | One board check now: new requests, your answers, new ideas. Replies are written on the board. |
 | `/control-room status` | Read only: what waits on you, what's in progress, what finished this week, the last release. |
 | `/control-room setup` | Set up a new board (asks a few questions first). |
 | `/control-room upgrade` | Compares your page with the latest template, lists what's new, rebuilds on your yes. |

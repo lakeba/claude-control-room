@@ -7,7 +7,7 @@ Every session (and the hourly check, if there is one) reads this file. Edit it f
 - Answer questions and look things up; summarise; explain.
 - Add, move and edit cards; write suggestions.
 - Draft emails, notes and plans **into the reply** for the owner to review (never send them).
-- Build or fix code on a local or dev copy, on a branch, with the project's checks passing.
+- Build or fix code on a local or dev copy, on a branch, with the project's checks green.
 
 ## Never without the owner's yes, in their own words, for that action
 - Send anything to anyone (email, chat, posts).

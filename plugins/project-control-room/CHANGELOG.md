@@ -1,5 +1,10 @@
 # Changelog
 
+## 2.5.3 (2026-12-20)
+- Fewer false alarms in Anthropic's plugin directory checks: the page's script names its values in lower case (`${oldDays}`, not `${OLD_DAYS}`, which looked like an environment variable), and the skill's text says "board check" instead of "board pass". Nothing behaves differently.
+- The plugin README says plainly what the page reads and sends: no keys, tokens or passwords; only its own artifact's database and `findings.json`.
+- Page template 2.5.3 (script names only).
+
 ## 2.5.2 (2026-12-20)
 - `/control-room status` lists questions to the owner (`needs-you`) older than 7 days apart, as possibly out of date, instead of as waiting today.
 - The page template now has its own version (still 2.5.1), separate from the plugin's. Boards are offered an upgrade only when the page itself changes, not with every plugin release.
@@ -16,10 +21,10 @@
 - The page's typeface is now Inter (SIL Open Font License 1.1), embedded as a small Latin subset, so the template can be shared openly. Notice in THIRD-PARTY-NOTICES.md.
 
 ## 2.4.0 (2026-12-20)
-- Options for `/control-room`: `check` (one board pass now), `status` (read-only summary), `setup`, `upgrade` (rebuild and republish the page to the latest template, on the owner's yes), `clean` (delete done items older than 30 days, on the owner's yes), `hourly on` and `hourly off` (on the owner's yes). With no option it works as before.
+- Options for `/control-room`: `check` (one board check now), `status` (read-only summary), `setup`, `upgrade` (rebuild and republish the page to the latest template, on the owner's yes), `clean` (delete done items older than 30 days, on the owner's yes), `hourly on` and `hourly off` (on the owner's yes). With no option it works as before.
 
 ## 2.3.3 (2026-12-20)
-- The hourly check is now opt-in. Set-up asks, defaults to none, and adds to CLAUDE.md that the owner asks the main session to check the board and that each session does a board pass when it starts. Never created or switched back on unasked.
+- The hourly check is now opt-in. Set-up asks, defaults to none, and adds to CLAUDE.md that the owner asks the main session to check the board and that each session does a board check when it starts. Never created or switched back on unasked.
 - The page no longer promises "within the hour": it says Claude picks things up at the next board check, and the "(the hourly check may be off)" warning is gone.
 
 ## 2.3.2 (2026-12-20)

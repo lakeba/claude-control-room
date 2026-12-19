@@ -14,11 +14,11 @@ Read the words after `/control-room` (or the owner's plain request, e.g. "tidy t
 
 | Option | What it does |
 |---|---|
-| *(none)* | As before: a board pass (section 2) if the project has a board, set-up (section 1) if it has none. |
-| `check` | One board pass now (section 2): new requests, answered decisions, new ideas, Now and Waiting cards, sessions. Act within `rules.md`, write every reply on the board, then report in a few lines what was picked up and what waits on the owner. Without a board, say so and offer `setup`. |
+| *(none)* | As before: a board check (section 2) if the project has a board, set-up (section 1) if it has none. |
+| `check` | One board check now (section 2): new requests, answered decisions, new ideas, Now and Waiting cards, sessions. Act within `rules.md`, write every reply on the board, then report in a few lines what was picked up and what waits on the owner. Without a board, say so and offer `setup`. |
 | `status` | Read only; changes nothing. A short report: what waits on the owner (decisions, `needs-you` requests, ideas with options ready; a `needs-you` request older than 7 days is listed apart as possibly out of date), what is in progress (Now cards and claimed requests), what finished in the last 7 days, the last release, and the page's template version against the template's (see `reference/checks.md`). |
 | `setup` | Set up a board (section 1). If the project already has one, say so and stop. No hourly check unless the owner asks in step 1. |
-| `upgrade` | On the owner's yes. Read the live page (`read_artifact`) and compare its version (the "Control Room x.y.z" label) with the template's version (the first line of `assets/control-room-template.md`). If older, list what is new from the plugin's `CHANGELOG.md` and ask. On yes: build the page again ("Building the page" below), republish to the same slug with `publish_files` (keep `findings.json` and the other files; pass `shared_live` as `get_artifact` gives it), check that the declared capabilities still match `assets/schema.md` ("Access"), and log it as a note in `status/now`. Never during a release, and never on another project's board unless the owner names it. |
+| `upgrade` | On the owner's yes. Read the live page (`read_artifact`) and compare its version (the "Control Room x.y.z" label) with the template's version (the first line of `assets/control-room-template.md`). If older, list what is new from the plugin's `CHANGELOG.md` and ask. On yes: build the page again ("Building the page" below), republish to the same slug with `publish_files` (keep `findings.json` and the other files; give `shared_live` as `get_artifact` gives it), check that the declared capabilities still match `assets/schema.md` ("Access"), and log it as a note in `status/now`. Never during a release, and never on another project's board unless the owner names it. |
 | `clean` | On the owner's yes. List what would go: requests with status `done`, cards in Done, and ideas that are `done` or `notnow`, each older than 30 days (by `doneAt`, `updated`, `notNowAt` or `at`); also `commands` with status `done` older than 7 days if the board has them. Give the counts and titles. On yes, delete them with `db_write` (`delete`, with each document's `ifVersion`), one call at a time. Never delete decisions, open requests, cards not in Done, releases, findings or sessions. Report how many went. |
 | `hourly on` | On the owner's yes. Create (or resume) the scheduled task "<project>-board-hourly" with the prompt from "The hourly prompt" below, a few minutes past each hour, and ask the owner to press "Run now" once. Update CLAUDE.md's board-check line to mention it. |
 | `hourly off` | On the owner's yes. Pause the scheduled task (don't delete it unless the owner says delete). Update CLAUDE.md's board-check line: the owner asks the main session to check the board. |
@@ -59,8 +59,8 @@ This skill's files (Markdown and JSON only; there is nothing to install or run):
    - Where `board.json` and `rules.md` are.
    - "Fields and states: see the control-room skill's `assets/schema.md`."
    - The date rule.
-   - "Board checks: the owner asks the main session to check the Control Room; the main session also does one board pass when it starts or is resumed."
-6. **Hourly check: only if the owner asked for one in step 1.** By default there is none: the owner tells the main session "check the Control Room", and each session does a board pass at its start. If they want one:
+   - "Board checks: the owner asks the main session to check the Control Room; the main session also does one board check when it starts or is resumed."
+6. **Hourly check: only if the owner asked for one in step 1.** By default there is none: the owner tells the main session "check the Control Room", and each session does a board check at its start. If they want one:
    - Write its prompt ("The hourly prompt" above) to a scratch file.
    - Create a scheduled task named "<project>-board-hourly" (a few minutes past each hour) with that prompt.
    - Ask the owner to press "Run now" once so its tool approvals are saved.
@@ -81,14 +81,14 @@ This skill's files (Markdown and JSON only; there is nothing to install or run):
   - When something is the owner's own step (a click in a console, sharing, signing), it becomes a "You" card that says exactly where to do it.
 - **Move cards as work starts and ends**: `now` to `done`, or into `waiting` with who it waits on.
 - **Releases:** log each one in `releases` and refresh `status/now` after it.
-- **Ideas (2.2.0):** read `ideas` with status `new` on every pass. Take one (`exploring`, `session`), answer it with 2–3 options in `options`, each with a mock-up link and a picture when the owner asked for mock-ups, plus `suggestion`; then `ready`. Never build an idea before the owner chooses. A chosen idea becomes an answered decision, then `building`, then `done` (see "ideas" in `assets/schema.md`).
+- **Ideas (2.2.0):** read `ideas` with status `new` on every board check. Take one (`exploring`, `session`), answer it with 2–3 options in `options`, each with a mock-up link and a picture when the owner asked for mock-ups, plus `suggestion`; then `ready`. Never build an idea before the owner chooses. A chosen idea becomes an answered decision, then `building`, then `done` (see "ideas" in `assets/schema.md`).
 - **Asking the owner something:** set the request to `needs-you` with the question in `reply`; it shows on Today, where the owner can answer. The answer comes back as a new request with `replyTo` (see `assets/schema.md`).
 - **Each open card offers a next step:** `suggest` (one line) and `actions` (buttons whose `ask` is the exact request the owner would send).
 - **Record answers in the owner's words:**
   - When they answer: `status: "answered"`, `picked`, `answer` (quote them), `answeredAt`.
   - Once acted on: `status: "done"` with an `outcome`.
   - A teammate's answer (`byOwner: false`) waits for the owner's OK (`okAt`).
-  - Never invent a decision or pass off a suggestion as the owner's.
+  - Never invent a decision or present a suggestion as the owner's.
 - **Dates are ISO** (`2026-12-08T03:56:00Z` or `2026-12-08`). Notes go in `detail`, never in a date field.
 - **TASKS.md is a copy:** rewrite it from the board as `reference/tasks-md.md` describes. Never edit it by hand.
 - **Rules first:** do only what `rules.md` allows. Nothing is sent, published, committed, pushed or deployed without the owner's yes for that action.

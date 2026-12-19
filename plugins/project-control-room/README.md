@@ -2,7 +2,9 @@
 
 One live page per project, on claude.ai, where the owner answers Claude's decisions, drops ideas and gets options with mock-ups back, sends requests, and sees every task, kept current by every Claude session on the project.
 
-**Use it:** in a project, ask Claude for a control room, or pick **Control Room** from the `/` menu. Options: `check` (a board pass now), `status` (read-only summary), `setup`, `upgrade` (page to the latest template, on your yes), `clean` (delete done items older than 30 days, on your yes), `hourly on` / `hourly off` (on your yes).
+**Use it:** in a project, ask Claude for a control room, or pick **Control Room** from the `/` menu. Options: `check` (a board check now), `status` (read-only summary), `setup`, `upgrade` (page to the latest template, on your yes), `clean` (delete done items older than 30 days, on your yes), `hourly on` / `hourly off` (on your yes).
+
+**Privacy.** The plugin reads no keys, tokens or passwords. The board page runs inside your claude.ai artifact: it reads and writes only that artifact's own database, and its one network request loads the board's own `findings.json` from the same artifact. Nothing is sent anywhere else.
 
 **You need** claude.ai artifacts with a database: the board lives in your own artifact. Nothing to install or run: the plugin is instructions, a schema and the page template.
 

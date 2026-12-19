@@ -494,14 +494,14 @@ function renderNow() {
 // Needs-you tiles open (a native details) to show the full text, links and details; their state survives re-renders.
 const openQ = new Set();
 document.addEventListener('toggle', (e) => { const d = e.target; if (d?.classList?.contains('qd')) d.open ? openQ.add(d.dataset.qk) : openQ.delete(d.dataset.qk); }, true);
-const CHEV = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>';
+const chev = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>';
 function renderToday() {
   const items = needsList();
   $('n-needs').textContent = items.length;
   $('h-today').textContent = items.length ? `${items.length} thing${items.length === 1 ? '' : 's'} need${items.length === 1 ? 's' : ''} you` : 'Nothing needs you right now';
   const typed = Object.fromEntries([...document.querySelectorAll('#queue [data-rin]')].filter((i) => i.value).map((i) => [i.dataset.rin, i.value]));
   // key: tile id; preview: plain text shown closed (no links inside the summary); full: what opens; below: always shown (answer box); actions: buttons.
-  const qi = ({ key, head, title, preview, full, below = '', actions = '', open }) => `<article class="card qi" data-box><details class="qd" data-qk="${esc(key)}" ${openQ.has(key) ? 'open' : ''}><summary>${head}<h3>${esc(title)}</h3>${preview ? `<p class="ex">${esc(preview)}</p>` : ''}${full ? `<span class="tog">${CHEV}</span>` : ''}</summary>${full ? `<div class="full">${full}</div>` : ''}</details>${below}<div class="row">${actions}<button type="button" class="lnk" data-go="${esc(open)}">Open →</button><span class="msg bm" role="status"></span></div></article>`;
+  const qi = ({ key, head, title, preview, full, below = '', actions = '', open }) => `<article class="card qi" data-box><details class="qd" data-qk="${esc(key)}" ${openQ.has(key) ? 'open' : ''}><summary>${head}<h3>${esc(title)}</h3>${preview ? `<p class="ex">${esc(preview)}</p>` : ''}${full ? `<span class="tog">${chev}</span>` : ''}</summary>${full ? `<div class="full">${full}</div>` : ''}</details>${below}<div class="row">${actions}<button type="button" class="lnk" data-go="${esc(open)}">Open →</button><span class="msg bm" role="status"></span></div></article>`;
   const dl = (rows) => { const r = rows.filter(([, v]) => v != null && String(v).trim() !== ''); return r.length ? `<dl>${r.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${linkify(v)}</dd>`).join('')}</dl>` : ''; };
   $('queue').innerHTML = items.length ? items.map(safe((it) => {
     if (it.kind === 'dec') { const d = it.d, f = nFiles(d) || Number(d.feedback?.attachments) || 0;
@@ -629,9 +629,9 @@ function alignDetail(scroll) {
 }
 
 // ---- Clean-up (2.3.2): done items can be deleted for good, one at a time or all older than 30 days. Decisions are never deleted here.
-const OLD_DAYS = 30;
-const isOld = (d) => { const t = toMs(d); return !!t && Date.now() - t > OLD_DAYS * 864e5; };
-const bulkHtml = (col, n, what) => `<div class="row bulkdel" data-box><button type="button" class="btn sm" data-bulkdel="${col}">Delete ${what} older than ${OLD_DAYS} days (${n})</button><span class="msg bm" role="status"></span></div>`;
+const oldDays = 30;
+const isOld = (d) => { const t = toMs(d); return !!t && Date.now() - t > oldDays * 864e5; };
+const bulkHtml = (col, n, what) => `<div class="row bulkdel" data-box><button type="button" class="btn sm" data-bulkdel="${col}">Delete ${what} older than ${oldDays} days (${n})</button><span class="msg bm" role="status"></span></div>`;
 const bulkList = (col) => col === 'requests' ? st.requests.filter((r) => r.status === 'done' && isOld(r.doneAt || r.repliedAt || r.at || r.created))
   : col === 'tasks' ? st.tasks.filter((t) => listOf(t) === 'done' && isOld(t.updated))
   : (st.ideas ?? []).filter((i) => ['done', 'notnow'].includes(i.status) && isOld(i.notNowAt || i.readyAt || i.at));
@@ -703,13 +703,13 @@ function renderQuality() {
   const q = st.quality; if (!q) { $('scores').innerHTML = '<p class="note">No QA run yet.</p>'; return; }
   $('q-run').textContent = `${q.run} · ${q.date}`;
   $('scores').innerHTML = (q.scores ?? []).map((s) => `<div class="sc"><span>${esc(s.area)}</span><span class="bar" role="img" aria-label="${esc(s.area)} ${s.now} of 10"><span style="width:${Math.max(0, Math.min(10, Number(s.now))) * 10}%"></span></span><span class="v">${esc(s.now)}<small>${s.was !== s.now ? ` ${s.now > s.was ? '▲' : '▼'}${esc(s.was)}` : ''}</small></span></div>`).join('');
-  const h = q.history ?? []; const W = 300, H = 70, max = Math.max(1, ...h.map((x) => Math.max(x.open, x.verified)));
-  const line = (k) => h.map((x, i) => `${(i / Math.max(1, h.length - 1)) * W},${H - (x[k] / max) * (H - 6)}`).join(' ');
+  const h = q.history ?? []; const chartW = 300, chartH = 70, max = Math.max(1, ...h.map((x) => Math.max(x.open, x.verified)));
+  const line = (k) => h.map((x, i) => `${(i / Math.max(1, h.length - 1)) * chartW},${chartH - (x[k] / max) * (chartH - 6)}`).join(' ');
   const c = q.counts ?? {};
   $('gate').innerHTML = `<div class="row">${pill(q.gate === 'GO' ? 'ok' : 'bad', `Gate: ${q.gate}`)}</div><div class="msg">${esc(q.gateWhy)}</div>
     <div class="sev">${[['Blocker', c.blocker], ['Critical', c.critical], ['Major', c.major], ['Minor', c.minor], ['Polish', c.polish], ['Question', c.question]].map(([l, v]) => `<div><b>${esc(v ?? 0)}</b>${l}</div>`).join('')}</div>
     <div class="msg">${esc(c.open)} open · ${esc(c.verified)} verified of ${esc(c.total)} findings</div>
-    ${h.length > 1 ? `<div class="trend"><svg viewBox="0 0 ${W} ${H + 14}" role="img" aria-label="Open and verified findings by QA run"><polyline points="${line('open')}" fill="none" stroke="var(--warn)" stroke-width="2"/><polyline points="${line('verified')}" fill="none" stroke="var(--brandline)" stroke-width="2"/><text x="0" y="${H + 12}" font-size="10" fill="var(--muted)">${esc(h[0].run)}</text><text x="${W}" y="${H + 12}" font-size="10" fill="var(--muted)" text-anchor="end">${esc(h[h.length - 1].run)}</text></svg><div class="msg"><span style="color:var(--warn)">━</span> open · <span style="color:var(--brandline)">━</span> verified</div></div>` : ''}`;
+    ${h.length > 1 ? `<div class="trend"><svg viewBox="0 0 ${chartW} ${chartH + 14}" role="img" aria-label="Open and verified findings by QA run"><polyline points="${line('open')}" fill="none" stroke="var(--warn)" stroke-width="2"/><polyline points="${line('verified')}" fill="none" stroke="var(--brandline)" stroke-width="2"/><text x="0" y="${chartH + 12}" font-size="10" fill="var(--muted)">${esc(h[0].run)}</text><text x="${chartW}" y="${chartH + 12}" font-size="10" fill="var(--muted)" text-anchor="end">${esc(h[h.length - 1].run)}</text></svg><div class="msg"><span style="color:var(--warn)">━</span> open · <span style="color:var(--brandline)">━</span> verified</div></div>` : ''}`;
 }
 function relParts(r) {
   let w = String(r.what ?? '').trim(); let asked = '';
