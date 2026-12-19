@@ -2,6 +2,8 @@
 (() => {
   const now = new Date('2026-12-20T09:30:00+11:00');
   const ago = (h) => new Date(now - h * 3600e3).toISOString();
+  // Pictures: the page only shows https:// or /_blob/ links. On GitHub Pages the demo lives under a sub-path, so use the full https address there.
+  const pic = (n) => (location.protocol === 'https:' ? new URL('_blob/' + n, location.href).href : '/_blob/' + n);
   const day = (d) => new Date(now - d * 864e5).toISOString().slice(0, 10);
   const data = {
     status: { now: { updated: ago(0.3), checkedAt: ago(0.2), line: 'Release 1.8 is live. Offline mode is in testing; two decisions wait on you.',
@@ -45,9 +47,9 @@
     ideas: {
       i1: { title: 'A weekly summary of what changed in my notes', text: 'Every Monday, show me what I wrote, edited and left unfinished last week.', status: 'ready', by: 'You', at: ago(26), readyAt: ago(4), session: 'Lead', mockups: true,
         suggestion: 'A: it fits the home screen people already open, and costs least.',
-        options: [{ key: 'A', label: 'A card on the home screen', detail: 'Three tiles: written, edited, unfinished; tap to open.', cost: 'About 2 days', image: '/_blob/opt-a.svg', suggested: true },
-                  { key: 'B', label: 'A writing streak chart', detail: 'Words per day over the week, with the unfinished notes listed under it.', cost: 'About 3 days', image: '/_blob/opt-b.svg' },
-                  { key: 'C', label: 'A Monday email', detail: 'The same summary by email, with a link to each note.', cost: 'About 4 days', image: '/_blob/opt-c.svg' }] },
+        options: [{ key: 'A', label: 'A card on the home screen', detail: 'Three tiles: written, edited, unfinished; tap to open.', cost: 'About 2 days', image: pic('opt-a.svg'), suggested: true },
+                  { key: 'B', label: 'A writing streak chart', detail: 'Words per day over the week, with the unfinished notes listed under it.', cost: 'About 3 days', image: pic('opt-b.svg') },
+                  { key: 'C', label: 'A Monday email', detail: 'The same summary by email, with a link to each note.', cost: 'About 4 days', image: pic('opt-c.svg') }] },
       i2: { title: 'Voice notes that turn into text', text: 'Hold to record, get a typed note.', status: 'exploring', by: 'You', at: ago(8), session: 'Lead' },
       i3: { title: 'Pin notes to the top', text: 'Keep a few notes always first.', status: 'done', by: 'Teammate', at: day(10), chosen: { key: 'A', at: day(9) }, reply: 'Live in 1.8.' },
     },
