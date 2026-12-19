@@ -31,7 +31,7 @@ Open http://localhost:8000 and click around. Every button works against the made
 
 1. **Only add, never break.** Add fields and states; never rename or remove one. Document new ones in `assets/schema.md`, and make the page and scripts accept data without them.
 2. **One source.** Change the template in `assets/`, never a project's built page.
-3. **Version.** Bump the version in `plugins/project-control-room/.claude-plugin/plugin.json` and `.claude-plugin/marketplace.json` (semver) for any change to the page or schema, run `node tools/sync-template.mjs`, and add a line to `CHANGELOG.md`.
+3. **Version.** Every release bumps the plugin's version in `plugins/project-control-room/.claude-plugin/plugin.json` and `.claude-plugin/marketplace.json` (semver), with a line in `CHANGELOG.md`. Bump `src/TEMPLATE_VERSION` only when the page itself changes, then run `node tools/sync-template.mjs`: boards are offered an upgrade only when the template version moves.
 4. **No real data.** Examples and screenshots use made-up names and data only. No real people, companies, URLs or secrets.
 5. **No dependencies.** Scripts run on plain Node 18+. The page loads nothing from the network.
 6. **Safety stays.** Anything that sends, publishes, deploys, deletes or spends waits for the owner's yes. Don't weaken that.

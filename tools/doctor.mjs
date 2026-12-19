@@ -6,7 +6,7 @@
 //
 // dump.json is the same dump tasks-md.mjs reads ({decisions, requests, tasks, now, sessions, releases}).
 import fs from 'node:fs';
-import { args, VERSION, listOf } from './lib.mjs';
+import { args, TEMPLATE_VERSION as VERSION, listOf } from './lib.mjs';
 
 const a = args();
 const issues = [];

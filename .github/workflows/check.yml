@@ -19,7 +19,7 @@ jobs:
         run: |
           v=$(node -p "require('./plugins/project-control-room/.claude-plugin/plugin.json').version")
           grep -q "\"version\": \"$v\"" .claude-plugin/marketplace.json
-          head -1 plugins/project-control-room/skills/project-control-room/assets/control-room-template.md | grep -q "version $v"
+          head -1 plugins/project-control-room/skills/project-control-room/assets/control-room-template.md | grep -q "version $(cat src/TEMPLATE_VERSION)"
       - name: Plugin holds only files the plugin directory accepts
         run: |
           bad=$(find plugins/project-control-room -type f ! -name '*.md' ! -name '*.json' ! -name '*.png' ! -name 'LICENSE' ! -name '.gitignore')

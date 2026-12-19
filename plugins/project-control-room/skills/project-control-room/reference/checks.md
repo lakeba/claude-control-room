@@ -13,4 +13,6 @@ Use these checks for `/control-room status`, before an upgrade, or when somethin
 - Tasks: `list` is `now`, `waiting`, `next`, `done` or `dropped`; flag older forms (`section`), two open cards with the same title, and claims more than 2 hours old on open cards.
 - Sessions: flag any not seen for over a day that never ended (no hand-over).
 
-Report the findings as a short list, or "Board data looks fine", and end with "Nothing was changed."
+**Old questions to the owner.** Every request with status `needs-you` whose `at` is more than 7 days before today is probably out of date: the owner may have settled it elsewhere. Always list these in their own section, "Possibly out of date", each with its date and first words, and suggest marking it done if it was settled. Never report them as waiting today.
+
+Report the findings as a short list, then the "Possibly out of date" section if there is any such question, or "Board data looks fine", and end with "Nothing was changed."

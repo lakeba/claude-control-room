@@ -5,7 +5,7 @@
 //   node tools/sync-template.mjs           writes the file
 //   node tools/sync-template.mjs --check   exits 1 if the file is out of date (used by CI)
 import fs from 'node:fs';
-import { args, templateHtml, TEMPLATE_MD, VERSION } from './lib.mjs';
+import { args, templateHtml, TEMPLATE_MD, TEMPLATE_VERSION as VERSION } from './lib.mjs';
 
 const html = templateHtml();
 if (html.includes('\n````')) throw new Error('The template has a line starting with four backticks; it would break the fence.');

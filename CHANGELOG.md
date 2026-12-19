@@ -1,5 +1,9 @@
 # Changelog
 
+## 2.5.2 (2026-12-20)
+- `/control-room status` lists questions to the owner (`needs-you`) older than 7 days apart, as possibly out of date, instead of as waiting today.
+- The page template now has its own version (still 2.5.1), separate from the plugin's. Boards are offered an upgrade only when the page itself changes, not with every plugin release.
+
 ## 2.5.1 (2026-12-20)
 - The skill is called `control-room` again, so `/control-room` (with its options, e.g. `/control-room check`) works in Claude Code, even though it comes from the plugin. The `/` menu may still show it as `/project-control-room:control-room`.
 

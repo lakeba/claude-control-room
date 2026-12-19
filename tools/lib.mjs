@@ -10,11 +10,14 @@ export const PLUGIN_DIR = path.join(ROOT, 'plugins', 'project-control-room');
 export const SKILL_DIR = path.join(PLUGIN_DIR, 'skills', 'project-control-room');
 export const TEMPLATE_SRC = path.join(ROOT, 'src', 'control-room.html');
 export const TEMPLATE_MD = path.join(SKILL_DIR, 'assets', 'control-room-template.md');
-// One version for everything: the plugin's own plugin.json.
+// The plugin's version (plugin.json) changes with every release. The page template has its own version
+// (src/TEMPLATE_VERSION), which changes only when the page itself changes, so boards are asked to upgrade
+// only when there is something new on the page.
 export const VERSION = JSON.parse(fs.readFileSync(path.join(PLUGIN_DIR, '.claude-plugin', 'plugin.json'), 'utf8')).version;
+export const TEMPLATE_VERSION = fs.readFileSync(path.join(ROOT, 'src', 'TEMPLATE_VERSION'), 'utf8').trim();
 
-// The page template as users get it: src/control-room.html with this version filled in.
-export const templateHtml = () => fs.readFileSync(TEMPLATE_SRC, 'utf8').replaceAll('{{VERSION}}', VERSION);
+// The page template as users get it: src/control-room.html with the template version filled in.
+export const templateHtml = () => fs.readFileSync(TEMPLATE_SRC, 'utf8').replaceAll('{{VERSION}}', TEMPLATE_VERSION);
 
 // Reads a project's board.json. Relative paths in it are taken from projectDir (or the file's own folder).
 export function loadConfig(file) {

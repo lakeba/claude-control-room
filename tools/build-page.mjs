@@ -8,7 +8,7 @@
 // The page is never edited by hand in the project: change the template here, then rebuild and republish.
 import fs from 'node:fs';
 import path from 'node:path';
-import { args, loadConfig, SKILL_DIR, VERSION, templateHtml } from './lib.mjs';
+import { args, loadConfig, SKILL_DIR, TEMPLATE_VERSION as VERSION, templateHtml } from './lib.mjs';
 
 const a = args();
 const c = a.config ? loadConfig(a.config) : null;
