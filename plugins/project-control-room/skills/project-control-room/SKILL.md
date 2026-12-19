@@ -1,5 +1,5 @@
 ---
-name: "project-control-room"
+name: "control-room"
 argument-hint: "[check | status | setup | upgrade | clean | hourly on | hourly off]"
 description: Set up and run a project's Control Room, a claude.ai artifact page that is the project's single source of truth (decisions for the owner, requests to Claude, tasks in Now / Waiting / Next / Done, status, quality, releases, links, findings), kept current by Claude and every session working on the project (and, only if the owner wants one, an hourly check). Use when the user asks for "a control room", "a project board", "/control-room", or to manage a project from a Claude chat or voice call with decisions and tasks in one place. Also use in any project whose CLAUDE.md or AGENTS.md names a Control Room, to read and update it.
 ---

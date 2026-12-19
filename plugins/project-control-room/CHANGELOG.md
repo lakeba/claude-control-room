@@ -1,5 +1,8 @@
 # Changelog
 
+## 2.5.1 (2026-12-20)
+- The skill is called `control-room` again, so `/control-room` (with its options, e.g. `/control-room check`) works in Claude Code, even though it comes from the plugin. The `/` menu may still show it as `/project-control-room:control-room`.
+
 ## 2.5.0 (2026-12-20)
 - The plugin is now instructions only (Markdown, JSON and images), so it can be listed in Anthropic's plugin directory. Claude builds the page itself from `assets/control-room-template.md` (the page inside a Markdown file), and writes TASKS.md, checks a board and runs the findings feed from the steps in `reference/`. Nothing changes on existing boards.
 - The Node scripts moved out of the plugin to the repository's `tools/` folder, for people working on Control Room itself. The version now lives in `plugin.json` only.

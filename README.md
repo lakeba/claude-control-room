@@ -13,7 +13,7 @@
 <p align="center">
   <a href="https://lakeba.github.io/claude-control-room/demo/"><img src="https://img.shields.io/badge/live%20demo-try%20it-0f7a4f" alt="Live demo"></a>
   <a href="https://lakeba.github.io/claude-control-room/"><img src="https://img.shields.io/badge/website-control--room-0f7a4f" alt="Website"></a>
-  <img src="https://img.shields.io/badge/version-2.5.0-0f7a4f" alt="Version 2.5.0">
+  <img src="https://img.shields.io/badge/version-2.5.1-0f7a4f" alt="Version 2.5.1">
   <img src="https://img.shields.io/badge/Claude%20Code-plugin-555" alt="Claude Code plugin">
   <img src="https://img.shields.io/badge/claude.ai-artifact-555" alt="claude.ai artifact">
   <img src="https://img.shields.io/badge/dependencies-none-555" alt="No dependencies">
