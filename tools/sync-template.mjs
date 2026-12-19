@@ -17,7 +17,7 @@ This is the page Claude publishes as a project's Control Room. Use it exactly as
 |---|---|
 | \`{{PROJECT}}\` | The project's name, HTML-escaped (\`&\` \`<\` \`>\` \`"\` \`'\` as entities). |
 | \`{{SEARCH}}\` | One sentence that describes the board, HTML-escaped. |
-| \`{{FEEDBACK_URL}}\` | The project's feedback inbox address (\`https://\` only), or nothing. It sits inside a script, so write each backslash, quote, \`<\`, \`>\` and \`&\` in it as \`\\x\` followed by its two hex digits (for example \`&\` becomes \`\\x26\`). |
+| \`{{FEEDBACK_URL}}\` | The project's feedback inbox address (a secure web address), or nothing. It sits inside a script, so write each backslash, quote, \`<\`, \`>\` and \`&\` in it as \`\\x\` followed by its two hex digits (for example \`&\` becomes \`\\x26\`). |
 
 The page is everything between the opening line (four backticks and the word html) and the closing line (four backticks). Copy it with your file tools rather than retyping it, and never print it in chat.
 

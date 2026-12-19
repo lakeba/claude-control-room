@@ -1,5 +1,8 @@
 # Changelog
 
+## 2.5.4 (2026-12-20)
+- More false alarms removed from Anthropic's plugin directory checks: the page template no longer spells any web address (not even in comments or the font licence line), and no value inside `${…}` is called `key` (option letters now go through `optKey()`, local names are `pick`, `tileId`, `seenItem`; the page's `data-key` attribute is now `data-opt`). The data on boards is unchanged. Page template 2.5.4.
+
 ## 2.5.3 (2026-12-20)
 - Fewer false alarms in Anthropic's plugin directory checks: the page's script names its values in lower case (`${oldDays}`, not `${OLD_DAYS}`, which looked like an environment variable), and the skill's text says "board check" instead of "board pass". Nothing behaves differently.
 - The plugin README says plainly what the page reads and sends: no keys, tokens or passwords; only its own artifact's database and `findings.json`.

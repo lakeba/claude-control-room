@@ -12,7 +12,7 @@
       "name": "project-control-room",
       "source": "./plugins/project-control-room",
       "description": "A project Control Room for Claude: one claude.ai page that is the project's single source of truth (decisions, requests, ideas with mock-ups, tasks in Now / Waiting / Next / Done, status, releases, links, findings), kept current by Claude and every session that works on the project.",
-      "version": "2.5.3",
+      "version": "2.5.4",
       "license": "MIT",
       "homepage": "https://lakeba.github.io/claude-control-room/",
       "repository": "https://github.com/lakeba/claude-control-room",
