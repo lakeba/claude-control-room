@@ -1,7 +1,7 @@
 ---
 name: "control-room"
-argument-hint: "[check | status | setup | upgrade | clean | hourly on | hourly off]"
-description: Set up and run a project's Control Room, a claude.ai artifact page that is the project's single source of truth (decisions for the owner, requests to Claude, tasks in Now / Waiting / Next / Done, status, quality, releases, links, findings), kept current by Claude and every session working on the project (and, only if the owner wants one, an hourly check). Use when the user asks for "a control room", "a project board", "/control-room", or to manage a project from a Claude chat or voice call with decisions and tasks in one place. Also use in any project whose CLAUDE.md or AGENTS.md names a Control Room, to read and update it.
+argument-hint: "[check | status | setup | upgrade | clean]"
+description: Set up and run a project's Control Room, a claude.ai artifact page that is the project's single source of truth (decisions for the owner, requests to Claude, tasks in Now / Waiting / Next / Done, status, quality, releases, links, findings), kept current by Claude and every session working on the project. Use when the user asks for "a control room", "a project board", "/control-room", or to manage a project from a Claude chat or voice call with decisions and tasks in one place. Also use in any project whose CLAUDE.md or AGENTS.md names a Control Room, to read and update it.
 ---
 
 # Control Room
@@ -17,18 +17,15 @@ Read the words after `/control-room` (or the owner's plain request, e.g. "tidy t
 | *(none)* | As before: a board check (section 2) if the project has a board, set-up (section 1) if it has none. |
 | `check` | One board check now (section 2): new requests, answered decisions, new ideas, Now and Waiting cards, sessions. Act within `rules.md`, write every reply on the board, then report in a few lines what was picked up and what waits on the owner. Without a board, say so and offer `setup`. |
 | `status` | Read only; changes nothing. A short report: what waits on the owner (decisions, `needs-you` requests, ideas with options ready; a `needs-you` request older than 7 days is listed apart as possibly out of date), what is in progress (Now cards and claimed requests), what finished in the last 7 days, the last release, and the page's template version against the template's (see `reference/checks.md`). |
-| `setup` | Set up a board (section 1). If the project already has one, say so and stop. No hourly check unless the owner asks in step 1. |
+| `setup` | Set up a board (section 1). If the project already has one, say so and stop. |
 | `upgrade` | On the owner's yes. Read the live page (`read_artifact`) and compare its version (the "Control Room x.y.z" label) with the template's version (the first line of `assets/control-room-template.md`). If older, list what is new from the plugin's `CHANGELOG.md` and ask. On yes: build the page again ("Building the page" below), republish to the same slug with `publish_files` (keep `findings.json` and the other files; give `shared_live` as `get_artifact` gives it), check that the declared capabilities still match `assets/schema.md` ("Access"), and log it as a note in `status/now`. Never during a release, and never on another project's board unless the owner names it. |
 | `clean` | On the owner's yes. List what would go: requests with status `done`, cards in Done, and ideas that are `done` or `notnow`, each older than 30 days (by `doneAt`, `updated`, `notNowAt` or `at`); also `commands` with status `done` older than 7 days if the board has them. Give the counts and titles. On yes, delete them with `db_write` (`delete`, with each document's `ifVersion`), one call at a time. Never delete decisions, open requests, cards not in Done, releases, findings or sessions. Report how many went. |
-| `hourly on` | On the owner's yes. Create (or resume) the scheduled task "<project>-board-hourly" with the prompt from "The hourly prompt" below, a few minutes past each hour, and ask the owner to press "Run now" once. Update CLAUDE.md's board-check line to mention it. |
-| `hourly off` | On the owner's yes. Pause the scheduled task (don't delete it unless the owner says delete). Update CLAUDE.md's board-check line: the owner asks the main session to check the board. |
 
-An unknown option: list these options in one line each and ask which.
+An unknown option (including the retired `hourly on` and `hourly off`): list these options in one line each and ask which. This plugin never creates or changes scheduled tasks.
 
 This skill's files (Markdown and JSON only; there is nothing to install or run):
 - `assets/schema.md`: every collection, field and state. **Read it before writing to a board.**
 - `assets/control-room-template.md`: the page template and its version.
-- `assets/hourly-prompt.md`: the prompt for the optional hourly check.
 - `assets/rules.example.md`: the project's safety rules template.
 - `assets/board.example.json`: the project settings template.
 - `reference/tasks-md.md`: how to write TASKS.md.
@@ -37,11 +34,9 @@ This skill's files (Markdown and JSON only; there is nothing to install or run):
 
 **Building the page.** Take the page from `assets/control-room-template.md` (everything inside its fenced block) and fill in its three blanks as the table at the top of that file says: the project's name, a one-sentence search description, and the feedback inbox address or nothing. Copy it with your file tools (in Claude Code, write it to a file in a scratch folder); never retype it or print it in chat, it is about 190 KB. Publish that file as the artifact's `index.html` with `publish_files`.
 
-**The hourly prompt.** Fill in `assets/hourly-prompt.md`'s blanks: `{{NAME}}` the project's name, `{{PROJECT_DIR}}` its folder, `{{RULES}}` the path of `rules.md`, `{{URL}}` and `{{SLUG}}` the board's, `{{SKILL_DIR}}` where this skill is installed, and `{{FINDINGS_STEP}}` either "6. (No findings feed on this board.)" or a step 6 that follows `reference/findings.md`.
-
 ## 1. Setting one up (first time in a project)
 
-1. **Ask the owner in one go:** the project's name, the team viewers (by role; the owner shares the page on claude.ai), which status cards matter (live site, app stores, servers…), and whether they want a findings section (QA, audit), and whether they want an hourly check (default: no; the owner asks the main session to check the board instead). Use sensible defaults for anything they skip.
+1. **Ask the owner in one go:** the project's name, the team viewers (by role; the owner shares the page on claude.ai), which status cards matter (live site, app stores, servers…), and whether they want a findings section (QA, audit). Use sensible defaults for anything they skip.
 2. **Write the project's settings:**
    - `docs/board/board.json`, from `assets/board.example.json`.
    - `docs/board/rules.md`, from `assets/rules.example.md`: what Claude may do unasked, what it never does without a yes, and the project's own standing rules.
@@ -60,11 +55,7 @@ This skill's files (Markdown and JSON only; there is nothing to install or run):
    - "Fields and states: see the control-room skill's `assets/schema.md`."
    - The date rule.
    - "Board checks: the owner asks the main session to check the Control Room; the main session also does one board check when it starts or is resumed."
-6. **Hourly check: only if the owner asked for one in step 1.** By default there is none: the owner tells the main session "check the Control Room", and each session does a board check at its start. If they want one:
-   - Write its prompt ("The hourly prompt" above) to a scratch file.
-   - Create a scheduled task named "<project>-board-hourly" (a few minutes past each hour) with that prompt.
-   - Ask the owner to press "Run now" once so its tool approvals are saved.
-   - Never create one unasked, and never switch a paused one back on without the owner's yes.
+6. **No scheduled tasks.** This skill never creates, changes or switches on scheduled tasks or anything else that runs on its own. The owner tells the main session "check the Control Room", and each session does a board check at its start. If the owner asks for an automatic check, say that this plugin doesn't set one up, and that they can create a scheduled task themselves if their Claude app offers them.
 7. **Tell the owner:** the link; that sharing with the team (read-only, or Contributor to answer decisions) is done by them on claude.ai; and how to use it (answer decisions on the page, then tell the main session "check the Control Room", or just talk).
 
 **Upgrading an existing board:**
@@ -97,7 +88,7 @@ This skill's files (Markdown and JSON only; there is nothing to install or run):
 
 ## 3. Several sessions on one board
 
-One board can be shared by parallel sessions, side sessions, Claude Code projects and an hourly check if there is one, for example during a migration where older sessions and new projects run side by side. To keep them from colliding:
+One board can be shared by parallel sessions, side sessions, Claude Code projects and a scheduled check if the owner set one up themselves, for example during a migration where older sessions and new projects run side by side. To keep them from colliding:
 
 1. **Say hello:** write `sessions/<id>` with `{name, kind, where, working: [], lastSeen}` when you start, and refresh `lastSeen` when you use the board.
 2. **Claim before you work:** set the card's `claimedBy` (your session name) and `claimedAt`, and add its id to your `working`.
@@ -108,7 +99,7 @@ One board can be shared by parallel sessions, side sessions, Claude Code project
    - Write `handoff` on your session: what's done, what's next, and where the files, branch or notes are.
    - Clear your claims and set `ended`.
    - The next session reads `sessions` first.
-5. An hourly check, if there is one, never takes a claimed card. It only adds suggestions.
+5. A scheduled check, if the owner runs one, never takes a claimed card. It only adds suggestions.
 
 ## 4. Calls and chat with the owner
 

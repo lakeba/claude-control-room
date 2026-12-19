@@ -21,10 +21,6 @@
     "format": "markdown",
     "out": "docs/board/findings.json"
   },
-  "hourly": {
-    "taskId": "example-project-board-hourly",
-    "minute": 7
-  },
   "search": "",
   "feedback": {
     "url": ""

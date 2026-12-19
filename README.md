@@ -13,7 +13,7 @@
 <p align="center">
   <a href="https://lakeba.github.io/claude-control-room/demo/"><img src="https://img.shields.io/badge/live%20demo-try%20it-0f7a4f" alt="Live demo"></a>
   <a href="https://lakeba.github.io/claude-control-room/"><img src="https://img.shields.io/badge/website-control--room-0f7a4f" alt="Website"></a>
-  <img src="https://img.shields.io/badge/version-2.5.4-0f7a4f" alt="Version 2.5.4">
+  <img src="https://img.shields.io/badge/version-2.5.5-0f7a4f" alt="Version 2.5.5">
   <img src="https://img.shields.io/badge/Claude%20Code-plugin-555" alt="Claude Code plugin">
   <img src="https://img.shields.io/badge/claude.ai-artifact-555" alt="claude.ai artifact">
   <img src="https://img.shields.io/badge/dependencies-none-555" alt="No dependencies">
@@ -156,7 +156,7 @@ sequenceDiagram
 | `/control-room setup` | Set up a new board (asks a few questions first). |
 | `/control-room upgrade` | Compares your page with the latest template, lists what's new, rebuilds on your yes. |
 | `/control-room clean` | Lists done items older than 30 days, deletes them on your yes. |
-| `/control-room hourly on` / `off` | An optional hourly check, on your yes. Off by default: you just tell your main session "check the Control Room". |
+| *(no scheduled tasks)* | The plugin never sets up anything that runs on its own: you tell your main session "check the Control Room". If you want an automatic check, `extras/hourly-prompt.md` is a sample prompt for a scheduled task you create yourself. |
 
 ## Install
 

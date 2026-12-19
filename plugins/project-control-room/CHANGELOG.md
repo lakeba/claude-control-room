@@ -1,5 +1,9 @@
 # Changelog
 
+## 2.5.5 (2026-12-20)
+- The plugin no longer creates, changes or switches on scheduled tasks. `hourly on` and `hourly off` are gone; boards are checked when the owner tells the main session "check the Control Room", and at each session's start. A sample prompt for a scheduled task you create yourself is in the repo's `extras/hourly-prompt.md`, outside the plugin.
+- Page template unchanged (2.5.4): no board upgrade needed.
+
 ## 2.5.4 (2026-12-20)
 - More false alarms removed from Anthropic's plugin directory checks: the page template no longer spells any web address (not even in comments or the font licence line), and no value inside `${…}` is called `key` (option letters now go through `optKey()`, local names are `pick`, `tileId`, `seenItem`; the page's `data-key` attribute is now `data-opt`). The data on boards is unchanged. Page template 2.5.4.
 

@@ -8,7 +8,7 @@
 // The page is never edited by hand in the project: change the template here, then rebuild and republish.
 import fs from 'node:fs';
 import path from 'node:path';
-import { args, loadConfig, SKILL_DIR, TEMPLATE_VERSION as VERSION, templateHtml } from './lib.mjs';
+import { args, loadConfig, ROOT, SKILL_DIR, TEMPLATE_VERSION as VERSION, templateHtml } from './lib.mjs';
 
 const a = args();
 const c = a.config ? loadConfig(a.config) : null;
@@ -31,7 +31,7 @@ if (a.hourly && c) {
   const findings = c.features?.findings
     ? `6. **Findings.** Follow ${SKILL_DIR}/reference/findings.md with the register ${c.inProject(c.findings?.source ?? '')}: if the register changed since findings.json was last published, write a new findings.json and republish only that file (get_artifact for the version, then publish_files in patch mode with files [{"as": "findings.json", "path": "${c.inProject(c.findings?.out ?? 'docs/board/findings.json')}"}]). Never put findings through db_write. For a request about a finding, read the finding in ${c.findings?.source} first.`
     : '6. (No findings feed on this board.)';
-  const prompt = fill(fs.readFileSync(path.join(SKILL_DIR, 'assets', 'hourly-prompt.md'), 'utf8'), {
+  const prompt = fill(fs.readFileSync(path.join(ROOT, 'extras', 'hourly-prompt.md'), 'utf8'), {
     NAME: name, PROJECT_DIR: c.projectDir, RULES: c.inProject(c.rules ?? 'docs/board/rules.md'), URL: c.url, SLUG: c.slug,
     SKILL_DIR, FINDINGS_STEP: findings,
   });
