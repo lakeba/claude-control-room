@@ -109,7 +109,7 @@ The owner drops an idea on the Ideas screen; a session answers with options; the
 | `attachments` | as on any card | pictures or voice notes the owner attached |
 | `code` | string | optional, e.g. `I-12` |
 | `session` | string | the session exploring it |
-| `options` | `[{key, label, detail, cost, mockup, image, suggested}]` | 2–3 options. `mockup`: https link to the mock-up (an artifact); `image`: a `/_blob/` picture of it (upload with `upload_asset`); `cost`: rough size, e.g. "About 1 day · no data change" |
+| `options` | `[{key, label, detail, cost, mockup, image, imageNote, suggested}]` | 2–3 options. `mockup`: https link to the mock-up (an artifact); `image`: a `/_blob/` picture of it (upload with `upload_asset`); `imageNote`: one line shown in place of a missing picture, saying why; `cost`: rough size, e.g. "About 1 day · no data change" |
 | `suggestion` | string | Claude's pick, starting with the option key ("A: …") |
 | `reply` | string | optional note shown above the options |
 | `readyAt` | date | when the options went up |

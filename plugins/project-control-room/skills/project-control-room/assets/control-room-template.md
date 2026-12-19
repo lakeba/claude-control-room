@@ -1,4 +1,4 @@
-# Control Room page template (version 2.5.6)
+# Control Room page template (version 2.5.7)
 
 This is the page Claude publishes as a project's Control Room. Use it exactly as it is, with three blanks filled in:
 
@@ -11,13 +11,13 @@ This is the page Claude publishes as a project's Control Room. Use it exactly as
 The page is everything between the opening line (four backticks and the word html) and the closing line (four backticks). Copy it with your file tools rather than retyping it, and never print it in chat.
 
 ````html
-<!doctype html><html><head><meta charset=utf8><meta name="control-room-version" content="2.5.6"><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!doctype html><html><head><meta charset=utf8><meta name="control-room-version" content="2.5.7"><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <title>{{PROJECT}} Control Room</title>
 <meta name="claude:search" content="{{SEARCH}}">
 <meta name="claude:viewport-fit-sides" content="cover">
 <style>
 
-/* The {{PROJECT}} Control Room: the project's one board (Control Room template 2.5.6). The data lives in this page's own database
+/* The {{PROJECT}} Control Room: the project's one board (Control Room template 2.5.7). The data lives in this page's own database
    (decisions, requests, tasks, status/now, quality/now, releases, links); Claude writes it as work happens, the owner
    answers decisions and sends requests here or from any Claude chat, the team reads. Developer-portal look.
    2.0: a side menu with one view at a time (Today, Decisions, Requests, Work, Quality, Releases, Links) and search across the board. */
@@ -214,7 +214,7 @@ dialog.lb::backdrop{background:rgb(8 14 11/.72)}
 .iopt.sug{border:2px solid var(--brandline);padding:11px}.iopt.on{background:var(--brandsoft)}
 .iopt .shot{display:block;border-radius:6px;border:1px solid var(--line);background:var(--surface2);overflow:hidden;aspect-ratio:16/10}
 .iopt .shot img{width:100%;height:100%;object-fit:contain;display:block}
-.iopt .shot.none{display:grid;place-items:center;color:var(--muted);font-size:12.5px}
+.iopt .shot.none{display:grid;place-items:center;color:var(--muted);font-size:12.5px;text-align:center;padding:8px;text-decoration:none}a.shot.none:hover{color:var(--brand)}
 .iopt .k{width:24px;height:24px;flex:none;border-radius:6px;display:inline-grid;place-items:center;font:600 12px var(--mono);background:var(--surface2);border:1px solid var(--line)}
 .iopt.sug .k{background:var(--brand);color:#fff;border-color:var(--brandline)}
 .iopt .t{display:flex;gap:8px;align-items:center;font-weight:500;line-height:1.3}
@@ -274,7 +274,7 @@ dialog.askd::backdrop{background:rgb(10 20 15/.45)}
 
 <div class="app">
 <nav class="side" aria-label="Control Room">
-  <div class="brand"><span class="logo" id="logo" aria-hidden="true"></span><div><b>{{PROJECT}} <em>Control Room</em></b><span class="ver" title="Control Room template version">Control Room 2.5.6</span></div></div>
+  <div class="brand"><span class="logo" id="logo" aria-hidden="true"></span><div><b>{{PROJECT}} <em>Control Room</em></b><span class="ver" title="Control Room template version">Control Room 2.5.7</span></div></div>
   <div class="menu" id="menu" role="list"></div>
   <div class="live" id="live" hidden></div>
   <div class="sidefoot"><a href="#" id="news-show">What’s new</a></div>
@@ -287,7 +287,7 @@ dialog.askd::backdrop{background:rgb(10 20 15/.45)}
   <p class="preview" id="preview" hidden>Preview: no live data yet. Saving and requests work once this page is published with its database.</p>
 
   <section class="view" data-view="today" aria-labelledby="h-today">
-    <div class="news" id="news" hidden><div><b>New in Control Room 2.5.6</b><ul><li><b>Decisions</b> has three tabs (Waiting on you, In progress, Done), grouped by date; when nothing waits it says so and shows the latest.</li><li>Pictures on cards and idea options open in a <b>pop-up</b>; Esc or Close shuts it.</li><li><b>Choose this</b> on an idea, and the answer buttons on Today, now ask you to confirm before saving.</li><li><b>Ideas</b>: drop an idea; the main session answers with two or three options and mock-ups, and you choose the one to build. Ideas with options ready also show on Today.</li><li><b>Needs you</b> tiles open to show their full text and details, and links in them are clickable.</li><li>In <b>Decisions</b> the details box lines up with the decision you click.</li><li>A <b>menu</b> on the left: Today, Decisions, Requests, Work, Quality, Releases and Links, each on its own screen, with counts of what waits on you.</li><li><b>Today</b> puts everything that needs you in one list, where you can answer it, plus what happened since you last looked.</li><li><b>Search</b> at the top finds anything on the board.</li><li><b>Ask Claude</b> is on every screen. Requests read as conversations, and you can answer Claude's questions from the board.</li></ul></div><button type="button" id="news-ok">Got it</button></div>
+    <div class="news" id="news" hidden><div><b>New in Control Room 2.5.7</b><ul><li><b>Decisions</b> has three tabs (Waiting on you, In progress, Done), grouped by date; when nothing waits it says so and shows the latest.</li><li>Pictures on cards and idea options open in a <b>pop-up</b>; Esc or Close shuts it.</li><li><b>Choose this</b> on an idea, and the answer buttons on Today, now ask you to confirm before saving.</li><li><b>Ideas</b>: drop an idea; the main session answers with two or three options and mock-ups, and you choose the one to build. Ideas with options ready also show on Today.</li><li><b>Needs you</b> tiles open to show their full text and details, and links in them are clickable.</li><li>In <b>Decisions</b> the details box lines up with the decision you click.</li><li>A <b>menu</b> on the left: Today, Decisions, Requests, Work, Quality, Releases and Links, each on its own screen, with counts of what waits on you.</li><li><b>Today</b> puts everything that needs you in one list, where you can answer it, plus what happened since you last looked.</li><li><b>Search</b> at the top finds anything on the board.</li><li><b>Ask Claude</b> is on every screen. Requests read as conversations, and you can answer Claude's questions from the board.</li></ul></div><button type="button" id="news-ok">Got it</button></div>
     <div class="vh"><div><h1 id="h-today">Today</h1><p class="line" id="nowline" hidden></p></div></div>
     <div class="today">
       <section class="band" aria-labelledby="h-needs"><h2 id="h-needs">Needs you <span class="n warn" id="n-needs">0</span></h2><div class="queue" id="queue"></div></section>
@@ -811,9 +811,15 @@ function renderIdeas() {
   const oldIdeas = ['chosen', 'notnow'].includes(st.itab) && st.writer ? bulkList('ideas').filter((i) => istage(i) === st.itab).length : 0;
   $('ideas').innerHTML = (oldIdeas ? bulkHtml('ideas', oldIdeas, st.itab === 'notnow' ? 'Not now ideas' : 'done ideas') : '') + (rows.length ? rows.map(safe((i) => {
     const [tone, lab] = ISTAT[i.status] ?? ISTAT.new, sug = ideaSug(i), ops = i.options ?? [];
-    const opt = (o) => { const shot = safeUrl(o.image) || (Array.isArray(o.attachments) ? o.attachments.map((a) => a?.kind === 'image' && safeUrl(a.url)).find(Boolean) : '') || '';
+    const shotOf = (o) => safeUrl(o.image) || (Array.isArray(o.attachments) ? o.attachments.map((a) => a?.kind === 'image' && safeUrl(a.url)).find(Boolean) : '') || '';
+    // Picture boxes only when there is something to show: a picture or a mock-up link on some option, or mock-ups asked for.
+    const boxes = !!i.mockups || ops.some((o) => shotOf(o) || safeUrl(o.mockup));
+    const noShots = i.mockups && i.status === 'ready' && ops.length && !ops.some((o) => shotOf(o) || safeUrl(o.mockup));
+    const opt = (o) => { const shot = shotOf(o);
       const mock = safeUrl(o.mockup), on = i.chosen?.key === o.key;
-      return `<div class="iopt${optKey(o) === sug ? ' sug' : ''}${on ? ' on' : ''}">${shot ? `<a class="shot" href="${esc(shot)}" data-zoom="${esc(shot)}" data-cap="Option ${esc(optKey(o))} · ${esc(String(o.label ?? ''))}" data-mock="${esc(mock)}" title="Open the picture"><img src="${esc(shot)}" alt="Mock-up of option ${esc(optKey(o))}" loading="lazy"></a>` : `<span class="shot none">${mock ? 'Mock-up on its own page' : 'No mock-up'}</span>`}
+      const none = !boxes ? '' : mock ? `<a class="shot none" href="${esc(mock)}" target="_blank" rel="noopener">${esc(String(o.imageNote ?? '')) || 'Mock-up on its own page'} ↗</a>`
+        : `<span class="shot none">${esc(String(o.imageNote ?? '')) || (['new', 'exploring'].includes(i.status) ? 'Mock-up coming' : 'No mock-up for this option')}</span>`;
+      return `<div class="iopt${optKey(o) === sug ? ' sug' : ''}${on ? ' on' : ''}">${shot ? `<a class="shot" href="${esc(shot)}" data-zoom="${esc(shot)}" data-cap="Option ${esc(optKey(o))} · ${esc(String(o.label ?? ''))}" data-mock="${esc(mock)}" title="Open the picture"><img src="${esc(shot)}" alt="Mock-up of option ${esc(optKey(o))}" loading="lazy"></a>` : none}
         <div class="t"><span class="k">${esc(optKey(o))}</span><span>${linkify(o.label)}</span></div>${o.detail ? `<p class="d">${linkify(o.detail)}</p>` : ''}
         <div class="m">${o.cost ? `<span>${esc(o.cost)}</span>` : ''}${optKey(o) === sug ? '<span class="badge-sug" style="margin-left:auto">Claude suggests</span>' : ''}</div>
         <div class="b">${mock ? `<a class="ln" href="${esc(mock)}" target="_blank" rel="noopener">Open the mock-up ↗</a>` : ''}${i.status === 'ready' && st.writer ? `<button type="button" class="btn sm${optKey(o) === sug ? ' primary' : ''}" data-ichoose="${esc(i.id)}" data-opt="${esc(optKey(o))}">Choose this</button>` : ''}</div></div>`; };
@@ -821,6 +827,7 @@ function renderIdeas() {
       <h3>${esc(ideaTitle(i))}</h3>${i.title ? `<p class="tx">${linkify(i.text)}</p>` : ''}${attHtml(i)}
       ${i.status === 'exploring' ? `<div class="ipicked">${esc(i.session ?? 'A session')} is working out the options. They appear here when ready.</div>` : ''}
       ${i.reply ? `<div class="sug">${linkify(i.reply)}</div>` : ''}
+      ${noShots ? '<p class="ipicked">Mock-ups were asked for, but none were added. Ask Claude for them before you choose, or choose from the text.</p>' : ''}
       ${ops.length && i.status !== 'notnow' ? `<div class="iopts">${ops.map(opt).join('')}</div>` : ''}
       ${i.chosen ? `<div class="ipicked"><b>Chosen:</b> ${esc(optKey(i.chosen))}${i.chosen.note ? ` · with your change: ${linkify(i.chosen.note)}` : ''}${i.decision ? ` · decision ${esc(i.decision)}` : ''}${i.status === 'building' ? ' · being built' : i.status === 'done' ? ' · done' : ' · Claude picks it up at the next board check'}</div>` : ''}
       ${i.status === 'notnow' && i.notNowNote ? `<div class="ipicked"><b>Your comment:</b> ${linkify(i.notNowNote)}</div>` : ''}
@@ -1016,7 +1023,7 @@ show((location.hash.slice(1) || 'today'), { keepScroll: true });
 loadFindings();
 all();
 (() => {
-  const seenItem = 'cr-news-seen', v = '2.5.6';
+  const seenItem = 'cr-news-seen', v = '2.5.7';
   let seen = null; try { seen = localStorage.getItem(seenItem); } catch {}
   $('news').hidden = seen === v;
   $('news-ok').onclick = () => { $('news').hidden = true; try { localStorage.setItem(seenItem, v); } catch {} };

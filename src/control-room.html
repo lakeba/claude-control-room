@@ -201,7 +201,7 @@ dialog.lb::backdrop{background:rgb(8 14 11/.72)}
 .iopt.sug{border:2px solid var(--brandline);padding:11px}.iopt.on{background:var(--brandsoft)}
 .iopt .shot{display:block;border-radius:6px;border:1px solid var(--line);background:var(--surface2);overflow:hidden;aspect-ratio:16/10}
 .iopt .shot img{width:100%;height:100%;object-fit:contain;display:block}
-.iopt .shot.none{display:grid;place-items:center;color:var(--muted);font-size:12.5px}
+.iopt .shot.none{display:grid;place-items:center;color:var(--muted);font-size:12.5px;text-align:center;padding:8px;text-decoration:none}a.shot.none:hover{color:var(--brand)}
 .iopt .k{width:24px;height:24px;flex:none;border-radius:6px;display:inline-grid;place-items:center;font:600 12px var(--mono);background:var(--surface2);border:1px solid var(--line)}
 .iopt.sug .k{background:var(--brand);color:#fff;border-color:var(--brandline)}
 .iopt .t{display:flex;gap:8px;align-items:center;font-weight:500;line-height:1.3}
@@ -798,9 +798,15 @@ function renderIdeas() {
   const oldIdeas = ['chosen', 'notnow'].includes(st.itab) && st.writer ? bulkList('ideas').filter((i) => istage(i) === st.itab).length : 0;
   $('ideas').innerHTML = (oldIdeas ? bulkHtml('ideas', oldIdeas, st.itab === 'notnow' ? 'Not now ideas' : 'done ideas') : '') + (rows.length ? rows.map(safe((i) => {
     const [tone, lab] = ISTAT[i.status] ?? ISTAT.new, sug = ideaSug(i), ops = i.options ?? [];
-    const opt = (o) => { const shot = safeUrl(o.image) || (Array.isArray(o.attachments) ? o.attachments.map((a) => a?.kind === 'image' && safeUrl(a.url)).find(Boolean) : '') || '';
+    const shotOf = (o) => safeUrl(o.image) || (Array.isArray(o.attachments) ? o.attachments.map((a) => a?.kind === 'image' && safeUrl(a.url)).find(Boolean) : '') || '';
+    // Picture boxes only when there is something to show: a picture or a mock-up link on some option, or mock-ups asked for.
+    const boxes = !!i.mockups || ops.some((o) => shotOf(o) || safeUrl(o.mockup));
+    const noShots = i.mockups && i.status === 'ready' && ops.length && !ops.some((o) => shotOf(o) || safeUrl(o.mockup));
+    const opt = (o) => { const shot = shotOf(o);
       const mock = safeUrl(o.mockup), on = i.chosen?.key === o.key;
-      return `<div class="iopt${optKey(o) === sug ? ' sug' : ''}${on ? ' on' : ''}">${shot ? `<a class="shot" href="${esc(shot)}" data-zoom="${esc(shot)}" data-cap="Option ${esc(optKey(o))} · ${esc(String(o.label ?? ''))}" data-mock="${esc(mock)}" title="Open the picture"><img src="${esc(shot)}" alt="Mock-up of option ${esc(optKey(o))}" loading="lazy"></a>` : `<span class="shot none">${mock ? 'Mock-up on its own page' : 'No mock-up'}</span>`}
+      const none = !boxes ? '' : mock ? `<a class="shot none" href="${esc(mock)}" target="_blank" rel="noopener">${esc(String(o.imageNote ?? '')) || 'Mock-up on its own page'} ↗</a>`
+        : `<span class="shot none">${esc(String(o.imageNote ?? '')) || (['new', 'exploring'].includes(i.status) ? 'Mock-up coming' : 'No mock-up for this option')}</span>`;
+      return `<div class="iopt${optKey(o) === sug ? ' sug' : ''}${on ? ' on' : ''}">${shot ? `<a class="shot" href="${esc(shot)}" data-zoom="${esc(shot)}" data-cap="Option ${esc(optKey(o))} · ${esc(String(o.label ?? ''))}" data-mock="${esc(mock)}" title="Open the picture"><img src="${esc(shot)}" alt="Mock-up of option ${esc(optKey(o))}" loading="lazy"></a>` : none}
         <div class="t"><span class="k">${esc(optKey(o))}</span><span>${linkify(o.label)}</span></div>${o.detail ? `<p class="d">${linkify(o.detail)}</p>` : ''}
         <div class="m">${o.cost ? `<span>${esc(o.cost)}</span>` : ''}${optKey(o) === sug ? '<span class="badge-sug" style="margin-left:auto">Claude suggests</span>' : ''}</div>
         <div class="b">${mock ? `<a class="ln" href="${esc(mock)}" target="_blank" rel="noopener">Open the mock-up ↗</a>` : ''}${i.status === 'ready' && st.writer ? `<button type="button" class="btn sm${optKey(o) === sug ? ' primary' : ''}" data-ichoose="${esc(i.id)}" data-opt="${esc(optKey(o))}">Choose this</button>` : ''}</div></div>`; };
@@ -808,6 +814,7 @@ function renderIdeas() {
       <h3>${esc(ideaTitle(i))}</h3>${i.title ? `<p class="tx">${linkify(i.text)}</p>` : ''}${attHtml(i)}
       ${i.status === 'exploring' ? `<div class="ipicked">${esc(i.session ?? 'A session')} is working out the options. They appear here when ready.</div>` : ''}
       ${i.reply ? `<div class="sug">${linkify(i.reply)}</div>` : ''}
+      ${noShots ? '<p class="ipicked">Mock-ups were asked for, but none were added. Ask Claude for them before you choose, or choose from the text.</p>' : ''}
       ${ops.length && i.status !== 'notnow' ? `<div class="iopts">${ops.map(opt).join('')}</div>` : ''}
       ${i.chosen ? `<div class="ipicked"><b>Chosen:</b> ${esc(optKey(i.chosen))}${i.chosen.note ? ` · with your change: ${linkify(i.chosen.note)}` : ''}${i.decision ? ` · decision ${esc(i.decision)}` : ''}${i.status === 'building' ? ' · being built' : i.status === 'done' ? ' · done' : ' · Claude picks it up at the next board check'}</div>` : ''}
       ${i.status === 'notnow' && i.notNowNote ? `<div class="ipicked"><b>Your comment:</b> ${linkify(i.notNowNote)}</div>` : ''}

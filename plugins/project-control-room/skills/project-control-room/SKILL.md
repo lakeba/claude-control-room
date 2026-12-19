@@ -72,7 +72,12 @@ This skill's files (Markdown and JSON only; there is nothing to install or run):
   - When something is the owner's own step (a click in a console, sharing, signing), it becomes a "You" card that says exactly where to do it.
 - **Move cards as work starts and ends**: `now` to `done`, or into `waiting` with who it waits on.
 - **Releases:** log each one in `releases` and refresh `status/now` after it.
-- **Ideas (2.2.0):** read `ideas` with status `new` on every board check. Take one (`exploring`, `session`), answer it with 2–3 options in `options`, each with a mock-up link and a picture when the owner asked for mock-ups, plus `suggestion`; then `ready`. Never build an idea before the owner chooses. A chosen idea becomes an answered decision, then `building`, then `done` (see "ideas" in `assets/schema.md`).
+- **Ideas (2.2.0):** read `ideas` with status `new` on every board check. Take one (`exploring`, `session`), answer it with 2–3 options in `options`, plus `suggestion`; then `ready`. **When the idea has `mockups: true`, every option gets a mock-up and its picture before the idea goes to `ready`:**
+  1. Make the mock-up as its own small claude.ai artifact (one page per option, or one page with the options side by side) and put its link in the option's `mockup`.
+  2. Take a picture of it: a screenshot with whatever browser or screenshot tool this session has (for example the built-in browser, Claude in Chrome, or a headless browser run from the shell). A 1280×800 view of the main screen is enough.
+  3. Upload the picture to the board with `upload_asset` and put the returned `/_blob/…` address in the option's `image`.
+  4. If you can't take a picture, still give the `mockup` link and write why in `imageNote` (one short line, e.g. "Picture not possible here: open the mock-up"). Never leave a mock-up request silently empty.
+  Without `mockups: true`, mock-ups are optional; the page then shows no picture boxes unless an option has one. Never build an idea before the owner chooses. A chosen idea becomes an answered decision, then `building`, then `done` (see "ideas" in `assets/schema.md`).
 - **Asking the owner something:** set the request to `needs-you` with the question in `reply`; it shows on Today, where the owner can answer. The answer comes back as a new request with `replyTo` (see `assets/schema.md`).
 - **Each open card offers a next step:** `suggest` (one line) and `actions` (buttons whose `ask` is the exact request the owner would send).
 - **Record answers in the owner's words:**

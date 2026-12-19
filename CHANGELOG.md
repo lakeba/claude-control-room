@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.5.7 (2026-12-20)
+- Idea mock-ups: the skill now says step by step how a session makes each option's mock-up and its picture (artifact, screenshot, `upload_asset`) when the owner ticked "Ask for mock-ups", and to write `imageNote` when a picture isn't possible instead of leaving it empty.
+- The page shows picture boxes only when mock-ups were asked for or an option has one; a box with only a mock-up link opens it; a missing picture says why (`imageNote`), or "Mock-up coming" while the idea is being explored. When mock-ups were asked for and none came, the idea says so above the options.
+- `/control-room status` and checks flag ready ideas whose asked-for mock-ups are missing.
+- Page template 2.5.7.
+
 ## 2.5.6 (2026-12-20)
 - The page no longer embeds the Inter font: it uses each device's own system font (San Francisco on Apple devices, Segoe UI on Windows, Roboto on Android). The plugin now ships no fonts or pictures apart from its icon, as Anthropic's plugin directory asks. The page is about 120 KB instead of 190 KB.
 - Page template 2.5.6: upgrading boards is optional (it changes only the font).

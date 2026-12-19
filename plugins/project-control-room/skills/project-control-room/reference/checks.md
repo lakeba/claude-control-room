@@ -12,6 +12,7 @@ Use these checks for `/control-room status`, before an upgrade, or when somethin
 - Decisions: status is `open`, `answered` or `done`; no code used twice; flag answers more than a day old that haven't been acted on (unless it's a teammate's answer waiting for the owner's OK), and `done` without an `outcome`.
 - Tasks: `list` is `now`, `waiting`, `next`, `done` or `dropped`; flag older forms (`section`), two open cards with the same title, and claims more than 2 hours old on open cards.
 - Sessions: flag any not seen for over a day that never ended (no hand-over).
+- Ideas: flag any `ready` idea with `mockups: true` where an option has neither `image` nor `imageNote` (mock-ups asked for but missing).
 
 **Old questions to the owner.** Every request with status `needs-you` whose `at` is more than 7 days before today is probably out of date: the owner may have settled it elsewhere. Always list these in their own section, "Possibly out of date", each with its date and first words, and suggest marking it done if it was settled. Never report them as waiting today.
 
