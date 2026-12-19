@@ -13,7 +13,7 @@
 <p align="center">
   <a href="https://lakeba.github.io/claude-control-room/demo/"><img src="https://img.shields.io/badge/live%20demo-try%20it-0f7a4f" alt="Live demo"></a>
   <a href="https://lakeba.github.io/claude-control-room/"><img src="https://img.shields.io/badge/website-control--room-0f7a4f" alt="Website"></a>
-  <img src="https://img.shields.io/badge/version-2.5.5-0f7a4f" alt="Version 2.5.5">
+  <img src="https://img.shields.io/badge/version-2.5.6-0f7a4f" alt="Version 2.5.6">
   <img src="https://img.shields.io/badge/Claude%20Code-plugin-555" alt="Claude Code plugin">
   <img src="https://img.shields.io/badge/claude.ai-artifact-555" alt="claude.ai artifact">
   <img src="https://img.shields.io/badge/dependencies-none-555" alt="No dependencies">
@@ -223,6 +223,6 @@ docs/                                    pictures for this README
 
 ## License
 
-[MIT](LICENSE). The page embeds the [Inter](https://github.com/rsms/inter) typeface under the SIL Open Font License 1.1; see [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).
+[MIT](LICENSE). The plugin ships no fonts or pictures apart from its icon: the board page uses each device's own system font.
 
 "Claude" is a trademark of Anthropic. Control Room is an independent project, not made by, affiliated with or endorsed by Anthropic.

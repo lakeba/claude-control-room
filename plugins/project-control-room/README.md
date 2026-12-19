@@ -21,4 +21,4 @@ One live page per project, on claude.ai, where the owner answers Claude's decisi
 
 Source, live demo, issues and contributing: https://github.com/lakeba/claude-control-room
 
-MIT licence. The page embeds the Inter typeface (SIL Open Font License 1.1): see `THIRD-PARTY-NOTICES.md`.
+MIT licence. The plugin ships no fonts or pictures apart from its icon: the page uses each device's own system font.

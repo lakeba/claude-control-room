@@ -32,7 +32,7 @@ This skill's files (Markdown and JSON only; there is nothing to install or run):
 - `reference/checks.md`: how to check a board's page and data (reports only).
 - `reference/findings.md`: the optional findings feed.
 
-**Building the page.** Take the page from `assets/control-room-template.md` (everything inside its fenced block) and fill in its three blanks as the table at the top of that file says: the project's name, a one-sentence search description, and the feedback inbox address or nothing. Copy it with your file tools (in Claude Code, write it to a file in a scratch folder); never retype it or print it in chat, it is about 190 KB. Publish that file as the artifact's `index.html` with `publish_files`.
+**Building the page.** Take the page from `assets/control-room-template.md` (everything inside its fenced block) and fill in its three blanks as the table at the top of that file says: the project's name, a one-sentence search description, and the feedback inbox address or nothing. Copy it with your file tools (in Claude Code, write it to a file in a scratch folder); never retype it or print it in chat, it is about 120 KB. Publish that file as the artifact's `index.html` with `publish_files`.
 
 ## 1. Setting one up (first time in a project)
 

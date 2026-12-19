@@ -1,5 +1,9 @@
 # Changelog
 
+## 2.5.6 (2026-12-20)
+- The page no longer embeds the Inter font: it uses each device's own system font (San Francisco on Apple devices, Segoe UI on Windows, Roboto on Android). The plugin now ships no fonts or pictures apart from its icon, as Anthropic's plugin directory asks. The page is about 120 KB instead of 190 KB.
+- Page template 2.5.6: upgrading boards is optional (it changes only the font).
+
 ## 2.5.5 (2026-12-20)
 - The plugin no longer creates, changes or switches on scheduled tasks. `hourly on` and `hourly off` are gone; boards are checked when the owner tells the main session "check the Control Room", and at each session's start. A sample prompt for a scheduled task you create yourself is in the repo's `extras/hourly-prompt.md`, outside the plugin.
 - Page template unchanged (2.5.4): no board upgrade needed.
@@ -22,7 +26,7 @@
 ## 2.5.0 (2026-12-20)
 - The plugin is now instructions only (Markdown, JSON and images), so it can be listed in Anthropic's plugin directory. Claude builds the page itself from `assets/control-room-template.md` (the page inside a Markdown file), and writes TASKS.md, checks a board and runs the findings feed from the steps in `reference/`. Nothing changes on existing boards.
 - The Node scripts moved out of the plugin to the repository's `tools/` folder, for people working on Control Room itself. The version now lives in `plugin.json` only.
-- `plugin.json` has an author and an icon.
+- `plugin.json` has an author.
 
 ## 2.4.1 (2026-12-20)
 - The page's typeface is now Inter (SIL Open Font License 1.1), embedded as a small Latin subset, so the template can be shared openly. Notice in THIRD-PARTY-NOTICES.md.

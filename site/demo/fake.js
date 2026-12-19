@@ -74,7 +74,7 @@
   const db = { doc, collection: (c) => ({ onSnapshot: (f) => { subs.push([c, f]); setTimeout(() => f(snap(c)), 0); return () => {}; } }) };
   const user = { can: async () => true, id: async () => 'demo', isOwner: async () => true };
   window.claude = { use: async (n) => (n === 'db' ? db : n === 'user' ? user : null) };
-  try { localStorage.setItem('cr-news-seen', '2.5.4'); } catch {}
+  try { localStorage.setItem('cr-news-seen', '2.5.6'); } catch {}
 })();
 // Screenshot helper: ?shot=ideas hides the new-idea form so the options sit at the top.
 window.addEventListener('load', () => { const s = new URLSearchParams(location.search).get('shot'); if (s === 'ideas') setTimeout(() => { const f = document.getElementById('iform'); if (f) f.hidden = true; window.scrollTo(0, 0); }, 300); });
