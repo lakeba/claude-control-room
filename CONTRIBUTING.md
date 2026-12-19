@@ -20,7 +20,7 @@ The plugin lives in `plugins/project-control-room/`. Its skill folder, `skills/p
 ```bash
 cd plugins/project-control-room/skills/project-control-room
 node scripts/build-page.mjs --name "Orbit" --out ../../../../site/demo/index.html --search "Demo board"
-sed -i.bak 's#<head>#<head><script src="fake.js"></script>#' ../../../../site/demo/index.html && rm ../../../../site/demo/index.html.bak
+sed -i.bak 's#<head>#<head><script src="fake.js?v=dev"></script>#' ../../../../site/demo/index.html && rm ../../../../site/demo/index.html.bak
 cd ../../../.. && python3 -m http.server -d site/demo 8000
 ```
 
