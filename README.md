@@ -13,7 +13,7 @@
 <p align="center">
   <a href="https://lakeba.github.io/claude-control-room/demo/"><img src="https://img.shields.io/badge/live%20demo-try%20it-0f7a4f" alt="Live demo"></a>
   <a href="https://lakeba.github.io/claude-control-room/"><img src="https://img.shields.io/badge/website-control--room-0f7a4f" alt="Website"></a>
-  <img src="https://img.shields.io/badge/version-2.4.1-0f7a4f" alt="Version 2.4.1">
+  <img src="https://img.shields.io/badge/version-2.5.0-0f7a4f" alt="Version 2.5.0">
   <img src="https://img.shields.io/badge/Claude%20Code-plugin-555" alt="Claude Code plugin">
   <img src="https://img.shields.io/badge/claude.ai-artifact-555" alt="claude.ai artifact">
   <img src="https://img.shields.io/badge/dependencies-none-555" alt="No dependencies">
@@ -125,7 +125,7 @@ sequenceDiagram
 | 🧹 **Clean up** | Delete finished items one by one or everything done older than 30 days. Decisions are never deleted from the page. |
 | 📱 **Anywhere** | Works on a phone; answer decisions between meetings. |
 | 🔒 **Safe by default** | Nothing is sent, published, pushed or deployed without your yes; every two-step action asks first; links are https-only. |
-| 🪶 **Tiny & dependency-free** | One HTML file and a few Node scripts with no packages. Rebuild a board in a second. |
+| 🪶 **Nothing to install** | The plugin is instructions, a schema and one page template. No scripts, no packages. |
 
 ## Screens
 
@@ -171,7 +171,7 @@ sequenceDiagram
 
 **claude.ai skills**: upload `project-control-room-skill.zip` from the same release in **Settings → Skills**.
 
-> **You need** claude.ai artifacts with a database (the page stores the board in its own database) and, for building the page, Node 18 or later. No packages to install.
+> **You need** claude.ai artifacts with a database (the page stores the board in its own database). Nothing else to install.
 
 ## Getting started in five minutes
 
@@ -201,7 +201,7 @@ Control Room is small, readable and has **no build step**: one HTML template, a 
 - ♿ Accessibility passes (keyboard, screen readers)
 - 🧩 New status card types (CI, uptime, app stores)
 - 📊 More screens for the Quality section
-- 🧪 Tests for the scripts in `plugins/project-control-room/skills/project-control-room/scripts`
+- 🧪 Tests for the developer tools in `tools/`
 
 Try your change on the [demo board](site/demo/) locally: `python3 -m http.server -d site/demo` and open `http://localhost:8000`. See [CONTRIBUTING.md](CONTRIBUTING.md) for the rest, and report security problems privately as [SECURITY.md](SECURITY.md) explains.
 
@@ -209,12 +209,14 @@ Try your change on the [demo board](site/demo/) locally: `python3 -m http.server
 
 ```
 .claude-plugin/marketplace.json          the plugin marketplace
-plugins/project-control-room/            the plugin
+plugins/project-control-room/            the plugin (Markdown, JSON and images only)
   skills/project-control-room/
     SKILL.md                             what Claude does, and the /control-room options
-    assets/control-room.html             the page template (one file)
+    assets/control-room-template.md      the page template, as Claude uses it
     assets/schema.md                     every collection, field and state
-    scripts/                             build-page, doctor, tasks-md, findings-sync, package
+    reference/                           TASKS.md, board checks, findings feed
+src/control-room.html                    the page template you edit
+tools/                                   developer tools (Node, no packages)
 site/                                    the website and the live demo (GitHub Pages)
 docs/                                    pictures for this README
 ```

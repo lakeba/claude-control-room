@@ -16,29 +16,28 @@ Read the words after `/control-room` (or the owner's plain request, e.g. "tidy t
 |---|---|
 | *(none)* | As before: a board pass (section 2) if the project has a board, set-up (section 1) if it has none. |
 | `check` | One board pass now (section 2): new requests, answered decisions, new ideas, Now and Waiting cards, sessions. Act within `rules.md`, write every reply on the board, then report in a few lines what was picked up and what waits on the owner. Without a board, say so and offer `setup`. |
-| `status` | Read only; changes nothing. A short report: what waits on the owner (decisions, `needs-you` requests, ideas with options ready), what is in progress (Now cards and claimed requests), what finished in the last 7 days, the last release, and the page's template version against this skill's `VERSION`. |
+| `status` | Read only; changes nothing. A short report: what waits on the owner (decisions, `needs-you` requests, ideas with options ready), what is in progress (Now cards and claimed requests), what finished in the last 7 days, the last release, and the page's template version against the template's (see `reference/checks.md`). |
 | `setup` | Set up a board (section 1). If the project already has one, say so and stop. No hourly check unless the owner asks in step 1. |
-| `upgrade` | On the owner's yes. Read the live page (`read_artifact`) and compare its version (the "Control Room x.y.z" label) with `VERSION`. If older, list what is new from `CHANGELOG.md` and ask. On yes: rebuild with `build-page.mjs --config docs/board/board.json`, republish to the same slug with `publish_files` (keep `findings.json` and the other files; pass `shared_live` as `get_artifact` gives it), check that the declared capabilities still match `assets/schema.md` ("Access"), and log it as a note in `status/now`. Never during a release, and never on another project's board unless the owner names it. |
+| `upgrade` | On the owner's yes. Read the live page (`read_artifact`) and compare its version (the "Control Room x.y.z" label) with the template's version (the first line of `assets/control-room-template.md`). If older, list what is new from the plugin's `CHANGELOG.md` and ask. On yes: build the page again ("Building the page" below), republish to the same slug with `publish_files` (keep `findings.json` and the other files; pass `shared_live` as `get_artifact` gives it), check that the declared capabilities still match `assets/schema.md` ("Access"), and log it as a note in `status/now`. Never during a release, and never on another project's board unless the owner names it. |
 | `clean` | On the owner's yes. List what would go: requests with status `done`, cards in Done, and ideas that are `done` or `notnow`, each older than 30 days (by `doneAt`, `updated`, `notNowAt` or `at`); also `commands` with status `done` older than 7 days if the board has them. Give the counts and titles. On yes, delete them with `db_write` (`delete`, with each document's `ifVersion`), one call at a time. Never delete decisions, open requests, cards not in Done, releases, findings or sessions. Report how many went. |
-| `hourly on` | On the owner's yes. Create (or resume) the scheduled task "<project>-board-hourly" from `build-page.mjs --config … --hourly <scratch file>`, a few minutes past each hour, and ask the owner to press "Run now" once. Update CLAUDE.md's board-check line to mention it. |
+| `hourly on` | On the owner's yes. Create (or resume) the scheduled task "<project>-board-hourly" with the prompt from "The hourly prompt" below, a few minutes past each hour, and ask the owner to press "Run now" once. Update CLAUDE.md's board-check line to mention it. |
 | `hourly off` | On the owner's yes. Pause the scheduled task (don't delete it unless the owner says delete). Update CLAUDE.md's board-check line: the owner asks the main session to check the board. |
 
 An unknown option: list these options in one line each and ask which.
 
-This skill's files:
+This skill's files (Markdown and JSON only; there is nothing to install or run):
 - `assets/schema.md`: every collection, field and state. **Read it before writing to a board.**
-- `assets/control-room.html`: the page template.
-- `assets/hourly-prompt.md`: the prompt template for the optional hourly check.
+- `assets/control-room-template.md`: the page template and its version.
+- `assets/hourly-prompt.md`: the prompt for the optional hourly check.
 - `assets/rules.example.md`: the project's safety rules template.
 - `assets/board.example.json`: the project settings template.
-- `scripts/`:
-  - `build-page.mjs`: builds the page and the hourly prompt.
-  - `tasks-md.mjs`: builds TASKS.md.
-  - `findings-sync.mjs`: the findings feed.
-  - `doctor.mjs`: checks the board's data and page version, and only reports.
-  - `package.mjs`: builds the plugin from this folder.
+- `reference/tasks-md.md`: how to write TASKS.md.
+- `reference/checks.md`: how to check a board's page and data (reports only).
+- `reference/findings.md`: the optional findings feed.
 
-All scripts need Node 18+ and no packages. `VERSION` is the template's version.
+**Building the page.** Take the page from `assets/control-room-template.md` (everything inside its fenced block) and fill in its three blanks as the table at the top of that file says: the project's name, a one-sentence search description, and the feedback inbox address or nothing. Copy it with your file tools (in Claude Code, write it to a file in a scratch folder); never retype it or print it in chat, it is about 190 KB. Publish that file as the artifact's `index.html` with `publish_files`.
+
+**The hourly prompt.** Fill in `assets/hourly-prompt.md`'s blanks: `{{NAME}}` the project's name, `{{PROJECT_DIR}}` its folder, `{{RULES}}` the path of `rules.md`, `{{URL}}` and `{{SLUG}}` the board's, `{{SKILL_DIR}}` where this skill is installed, and `{{FINDINGS_STEP}}` either "6. (No findings feed on this board.)" or a step 6 that follows `reference/findings.md`.
 
 ## 1. Setting one up (first time in a project)
 
@@ -47,7 +46,7 @@ All scripts need Node 18+ and no packages. `VERSION` is the template's version.
    - `docs/board/board.json`, from `assets/board.example.json`.
    - `docs/board/rules.md`, from `assets/rules.example.md`: what Claude may do unasked, what it never does without a yes, and the project's own standing rules.
 3. **Build and publish the page:**
-   - Run `node <skill>/scripts/build-page.mjs --config docs/board/board.json`.
+   - Build the page ("Building the page" above).
    - Publish the page as a new artifact with `publish_files` (title "<Project> Control Room", icon "board").
    - Declare the capabilities given in `assets/schema.md` ("Access").
    - Put the slug and URL into `board.json`.
@@ -62,16 +61,16 @@ All scripts need Node 18+ and no packages. `VERSION` is the template's version.
    - The date rule.
    - "Board checks: the owner asks the main session to check the Control Room; the main session also does one board pass when it starts or is resumed."
 6. **Hourly check: only if the owner asked for one in step 1.** By default there is none: the owner tells the main session "check the Control Room", and each session does a board pass at its start. If they want one:
-   - Run `build-page.mjs --config … --hourly <scratch file>`.
+   - Write its prompt ("The hourly prompt" above) to a scratch file.
    - Create a scheduled task named "<project>-board-hourly" (a few minutes past each hour) with that prompt.
    - Ask the owner to press "Run now" once so its tool approvals are saved.
    - Never create one unasked, and never switch a paused one back on without the owner's yes.
 7. **Tell the owner:** the link; that sharing with the team (read-only, or Contributor to answer decisions) is done by them on claude.ai; and how to use it (answer decisions on the page, then tell the main session "check the Control Room", or just talk).
 
 **Upgrading an existing board:**
-- Run `doctor.mjs --page <its page>`.
-- Rebuild with `build-page.mjs` and republish to the same slug, with the capabilities above.
-- Data is never migrated: the page and scripts read the older forms listed in the schema.
+- Check its version (`reference/checks.md`).
+- Build the page again and republish to the same slug, with the capabilities above.
+- Data is never migrated: the page reads the older forms listed in the schema.
 - Republish only when the owner says it's a good time (not during a release).
 
 ## 2. Running it (every session in that project)
@@ -91,7 +90,7 @@ All scripts need Node 18+ and no packages. `VERSION` is the template's version.
   - A teammate's answer (`byOwner: false`) waits for the owner's OK (`okAt`).
   - Never invent a decision or pass off a suggestion as the owner's.
 - **Dates are ISO** (`2026-12-08T03:56:00Z` or `2026-12-08`). Notes go in `detail`, never in a date field.
-- **TASKS.md is a copy:** rebuild it with `tasks-md.mjs --config docs/board/board.json <dump.json>`. Never edit it by hand.
+- **TASKS.md is a copy:** rewrite it from the board as `reference/tasks-md.md` describes. Never edit it by hand.
 - **Rules first:** do only what `rules.md` allows. Nothing is sent, published, committed, pushed or deployed without the owner's yes for that action.
 
 **Files on cards (1.3.0):** when a note, call or chat brings a picture, document or voice recording that belongs to a card, store it on the board with `upload_asset` and add it to the card's `attachments` (see "Attachments" in `assets/schema.md`). Never put a file's contents in a text field.
@@ -122,8 +121,8 @@ One board can be shared by parallel sessions, side sessions, Claude Code project
 ## 5. Findings feed (optional)
 
 The feed is for a project with a QA, audit or review register:
-- Point `board.json` → `findings` at the register (Markdown in the format described in `scripts/findings-sync.mjs`, or JSON).
-- After every run that changes the register: run `findings-sync.mjs --config …`. If it prints `changed: true`, republish only `findings.json` beside the page (`publish_files`, mode patch), then run it again with `--mark`.
+- Point `board.json` → `findings` at the register (Markdown or JSON, as `reference/findings.md` describes).
+- After every run that changes the register: write `findings.json` and republish only that file, as `reference/findings.md` describes.
 - Never put the findings through the database.
 
 The owner's calls on findings (fix / later / leave) come back as `findings/<id>` and as requests carrying `findingId`. A bulk acceptance comes as `action: "bulk-calls"` with `findingIds`.

@@ -8,26 +8,27 @@ permissions:
 jobs:
   check:
     runs-on: ubuntu-latest
-    defaults:
-      run:
-        working-directory: plugins/project-control-room/skills/project-control-room
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: 20
-      - name: Board data check
-        run: node scripts/doctor.mjs --data ../../examples/dump.json
-      - name: TASKS.md from example data
-        run: node scripts/tasks-md.mjs ../../examples/dump.json /tmp/TASKS.md "Example Project"
-      - name: Build a page
-        run: |
-          node scripts/build-page.mjs --name "Example" --out /tmp/page.html
-          grep -q 'control-room-version" content="'"$(cat VERSION)" /tmp/page.html
+      - name: Template copy in the plugin is up to date
+        run: node tools/sync-template.mjs --check
       - name: Versions agree
         run: |
-          v=$(cat VERSION)
-          grep -q "\"version\": \"$v\"" ../../.claude-plugin/plugin.json
-          grep -q "\"version\": \"$v\"" ../../../../.claude-plugin/marketplace.json
+          v=$(node -p "require('./plugins/project-control-room/.claude-plugin/plugin.json').version")
+          grep -q "\"version\": \"$v\"" .claude-plugin/marketplace.json
+          head -1 plugins/project-control-room/skills/project-control-room/assets/control-room-template.md | grep -q "version $v"
+      - name: Plugin holds only files the plugin directory accepts
+        run: |
+          bad=$(find plugins/project-control-room -type f ! -name '*.md' ! -name '*.json' ! -name '*.png' ! -name 'LICENSE' ! -name '.gitignore')
+          if [ -n "$bad" ]; then echo "Not allowed in the plugin: $bad"; exit 1; fi
+      - name: Board data check
+        run: node tools/doctor.mjs --data plugins/project-control-room/examples/dump.json
+      - name: TASKS.md from example data
+        run: node tools/tasks-md.mjs plugins/project-control-room/examples/dump.json /tmp/TASKS.md "Example Project"
+      - name: Build a page
+        run: node tools/build-page.mjs --name "Example" --out /tmp/page.html
       - name: Package
-        run: node scripts/package.mjs --out /tmp/dist
+        run: node tools/package.mjs --out /tmp/dist

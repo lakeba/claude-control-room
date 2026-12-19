@@ -18,8 +18,8 @@ const ago = (v) => (Date.now() - new Date(v)) / 3600e3;
 if (a.page) {
   const html = fs.readFileSync(a.page, 'utf8');
   const v = /name="control-room-version" content="([^"]+)"/.exec(html)?.[1];
-  if (!v) console.log(`${a.page}: built before versions were added (older than ${VERSION}). Rebuild it with build-page.mjs.`);
-  else if (v !== VERSION) console.log(`${a.page}: template ${v}; this skill is ${VERSION}. Rebuild and republish to upgrade.`);
+  if (!v) console.log(`${a.page}: built before versions were added (older than ${VERSION}). Rebuild it from the template.`);
+  else if (v !== VERSION) console.log(`${a.page}: template ${v}; the template is ${VERSION}. Rebuild and republish to upgrade.`);
   else console.log(`${a.page}: up to date (${VERSION}).`);
 }
 

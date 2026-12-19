@@ -3,8 +3,18 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-export const SKILL_DIR = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-export const VERSION = fs.readFileSync(path.join(SKILL_DIR, 'VERSION'), 'utf8').trim();
+// Repository layout: tools/ (these scripts), src/control-room.html (the template you edit), and the plugin in
+// plugins/project-control-room/ (what users install: Markdown, JSON and images only).
+export const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+export const PLUGIN_DIR = path.join(ROOT, 'plugins', 'project-control-room');
+export const SKILL_DIR = path.join(PLUGIN_DIR, 'skills', 'project-control-room');
+export const TEMPLATE_SRC = path.join(ROOT, 'src', 'control-room.html');
+export const TEMPLATE_MD = path.join(SKILL_DIR, 'assets', 'control-room-template.md');
+// One version for everything: the plugin's own plugin.json.
+export const VERSION = JSON.parse(fs.readFileSync(path.join(PLUGIN_DIR, '.claude-plugin', 'plugin.json'), 'utf8')).version;
+
+// The page template as users get it: src/control-room.html with this version filled in.
+export const templateHtml = () => fs.readFileSync(TEMPLATE_SRC, 'utf8').replaceAll('{{VERSION}}', VERSION);
 
 // Reads a project's board.json. Relative paths in it are taken from projectDir (or the file's own folder).
 export function loadConfig(file) {

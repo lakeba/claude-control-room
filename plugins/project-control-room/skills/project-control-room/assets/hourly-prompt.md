@@ -14,7 +14,7 @@ Each run:
 4. **Cards.** Move cards to match what happened. Never create a duplicate. For up to 10 open cards with no `suggest` (now first, then waiting, then newest), add `suggest` (one line) and 0–3 `actions` ({label of 1–4 words, ask: the full request}). Base them on the code and docs, never on guesses.
 5. **Status.** Write `status/now`: always `checkedAt` (now, ISO); and when something changed, also `building` (from cards in `now`), `line` (one short sentence) and `updated`. Leave `lastRelease`, `site` and `extra` alone unless you checked them.
 {{FINDINGS_STEP}}
-7. **TASKS.md.** If anything on the board changed, dump {decisions, requests, tasks, now} as JSON into a scratch file (each document's data plus its `id`). Then run: node {{SKILL_DIR}}/scripts/tasks-md.mjs --config {{CONFIG}} <dump.json>. Do not commit it.
+7. **TASKS.md.** If anything on the board changed, rewrite TASKS.md as {{SKILL_DIR}}/reference/tasks-md.md describes, from what you read this run. Do not commit it.
 8. If nothing is new, write only `checkedAt` and stop.
 
 Finish with two lines: what you picked up, and what you did (or "Nothing new").

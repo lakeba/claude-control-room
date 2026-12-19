@@ -1,5 +1,10 @@
 # Changelog
 
+## 2.5.0 (2026-12-20)
+- The plugin is now instructions only (Markdown, JSON and images), so it can be listed in Anthropic's plugin directory. Claude builds the page itself from `assets/control-room-template.md` (the page inside a Markdown file), and writes TASKS.md, checks a board and runs the findings feed from the steps in `reference/`. Nothing changes on existing boards.
+- The Node scripts moved out of the plugin to the repository's `tools/` folder, for people working on Control Room itself. The version now lives in `plugin.json` only.
+- `plugin.json` has an author and an icon.
+
 ## 2.4.1 (2026-12-20)
 - The page's typeface is now Inter (SIL Open Font License 1.1), embedded as a small Latin subset, so the template can be shared openly. Notice in THIRD-PARTY-NOTICES.md.
 
