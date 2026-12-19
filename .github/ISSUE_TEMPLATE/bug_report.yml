@@ -1,0 +1,32 @@
+name: Bug report
+description: Something on the page or in a script doesn't work as it should
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: Thanks! Please don't paste real board data, names or links from a private board. A made-up example is perfect.
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: What you did, what you expected, and what happened instead.
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Control Room version
+      description: The green label under the board's name, e.g. "Control Room 2.4.1".
+    validations:
+      required: true
+  - type: dropdown
+    id: where
+    attributes:
+      label: Where
+      options: [The page (claude.ai), A script, SKILL.md / how Claude behaves, The live demo, Something else]
+    validations:
+      required: true
+  - type: textarea
+    id: more
+    attributes:
+      label: Screenshot or extra detail (optional)

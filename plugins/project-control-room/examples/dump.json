@@ -1,0 +1,27 @@
+{
+  "now": {"updated": "2026-12-09T08:00:00Z", "checkedAt": "2026-12-09T09:07:00Z", "line": "Sign-up fix is in testing; one decision waits on you.",
+    "building": [{"text": "Sign-up email check", "where": "dev"}], "lastRelease": {"date": "2026-12-08", "commit": "abc1234", "what": "Faster search; new help page"},
+    "site": {"label": "The live site", "state": "ok", "text": "All pages answering", "checked": "2026-12-09T08:55:00Z"}},
+  "decisions": [
+    {"id": "D1", "code": "D1", "num": 1, "title": "Which payment provider", "context": "We need card payments before launch.",
+      "options": [{"key": "1", "label": "Provider A", "detail": "lower fees"}, {"key": "2", "label": "Provider B", "detail": "faster set-up"}],
+      "suggestion": "1", "status": "open", "raised": "2026-12-08"},
+    {"id": "D2", "code": "D2", "num": 2, "title": "Launch date", "context": "Everything on the list is done.", "options": [{"key": "1", "label": "Monday"}, {"key": "2", "label": "Next week"}],
+      "status": "answered", "picked": ["1"], "answer": "Monday works", "answeredAt": "2026-12-09T07:30:00Z", "byOwner": false, "answeredBy": "u-teammate"}
+  ],
+  "requests": [
+    {"id": "r1", "text": "Show me what's left before launch", "status": "done", "by": "Owner", "at": "2026-12-09T06:00:00Z", "reply": "Three cards in Now; see the board."},
+    {"id": "r2", "text": "Send the launch email to the list", "status": "needs-you", "by": "Owner", "at": "2026-12-09T08:10:00Z", "reply": "Draft is ready; sending needs your yes in a chat."}
+  ],
+  "tasks": [
+    {"id": "t1", "title": "Sign-up email check", "detail": "Reject addresses with spaces.", "list": "now", "order": 1, "who": "Claude", "updated": "2026-12-09T08:00:00Z",
+      "claimedBy": "signup-fix", "claimedAt": "2026-12-09T08:00:00Z", "suggest": "Run the sign-up tests, then move to Done."},
+    {"id": "t2", "title": "Share the board with the team", "detail": "On claude.ai: Share, add the team as viewers.", "list": "waiting", "order": 2, "who": "You"},
+    {"id": "t3", "title": "Help page for invoices", "list": "next", "order": 3},
+    {"id": "t4", "title": "Faster search", "list": "done", "updated": "2026-12-08"}
+  ],
+  "sessions": [
+    {"id": "s1", "name": "signup-fix", "kind": "session", "where": "laptop, ~/example", "working": ["t1"], "lastSeen": "2026-12-09T08:40:00Z"}
+  ],
+  "releases": [{"id": "rel1", "date": "2026-12-08", "at": "2026-12-08T05:00:00Z", "commit": "abc1234", "what": "Faster search; new help page", "backup": "none needed"}]
+}

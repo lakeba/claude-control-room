@@ -1,0 +1,32 @@
+{
+  "name": "Example Project",
+  "slug": "00000000-0000-0000-0000-000000000000",
+  "url": "https://claude.ai/artifact/EXAMPLE",
+  "projectDir": "/path/to/project",
+  "page": "docs/board/control-room.html",
+  "tasksMd": "TASKS.md",
+  "rules": "docs/board/rules.md",
+  "owner": "the owner",
+  "team": [
+    "a teammate"
+  ],
+  "features": {
+    "quality": false,
+    "releases": true,
+    "findings": false,
+    "sessions": true
+  },
+  "findings": {
+    "source": "qa/FINDINGS.md",
+    "format": "markdown",
+    "out": "docs/board/findings.json"
+  },
+  "hourly": {
+    "taskId": "example-project-board-hourly",
+    "minute": 7
+  },
+  "search": "",
+  "feedback": {
+    "url": ""
+  }
+}

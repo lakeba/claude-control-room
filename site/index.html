@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Control Room · one page for every decision and every Claude session</title>
+<meta name="description" content="A live project board on claude.ai: answer Claude's decisions, drop ideas and get mock-ups, send requests, and let every Claude session on the project keep it current. Free and open source.">
+<meta property="og:title" content="Control Room for Claude">
+<meta property="og:description" content="One page. Every decision. Every Claude session on the same plan.">
+<meta property="og:image" content="https://lakeba.github.io/claude-control-room/assets/hero.png">
+<link rel="icon" href="assets/icon.svg">
+<style>
+@font-face{font-family:Inter;font-weight:400;font-display:swap;src:url(assets/fonts/inter-400.woff2) format("woff2")}
+@font-face{font-family:Inter;font-weight:500;font-display:swap;src:url(assets/fonts/inter-500.woff2) format("woff2")}
+@font-face{font-family:Inter;font-weight:600;font-display:swap;src:url(assets/fonts/inter-600.woff2) format("woff2")}
+:root{--g:#0f7a4f;--g2:#0b5d3e;--soft:#eef8f3;--ink:#14201b;--mut:#5b6a63;--line:#dfe7e3;--amber:#e8a33d}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font:16px/1.6 Inter,ui-sans-serif,system-ui,-apple-system,sans-serif;color:var(--ink);background:#fbfcfb}
+a{color:var(--g)}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+nav{position:sticky;top:0;z-index:5;background:rgba(251,252,251,.85);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:16px;height:60px}
+nav img{width:30px;height:30px}
+nav b{font-weight:600}
+nav .sp{flex:1}
+nav a.l{color:var(--mut);text-decoration:none;font-size:15px}
+nav a.l:hover{color:var(--ink)}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:11px 18px;border-radius:10px;font-weight:500;text-decoration:none;border:1px solid var(--line);color:var(--ink);background:#fff;transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translateY(-1px);box-shadow:0 6px 18px rgba(10,60,40,.1)}
+.btn.p{background:var(--g);border-color:var(--g2);color:#fff}
+.hero{padding:80px 0 40px;text-align:center;background:radial-gradient(900px 500px at 50% -10%,#dff3e9 0,rgba(223,243,233,0) 70%)}
+.hero img.ic{width:96px;height:96px;filter:drop-shadow(0 12px 24px rgba(10,60,40,.25))}
+.pill{display:inline-block;margin:18px 0 10px;padding:5px 12px;border-radius:999px;background:#fff;border:1px solid var(--line);font-size:13px;color:var(--mut)}
+h1{font-size:clamp(36px,6vw,62px);line-height:1.05;letter-spacing:-.03em;margin:8px auto 18px;max-width:900px;font-weight:600}
+h1 em{font-style:normal;background:linear-gradient(90deg,var(--g),#1fae76);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lede{font-size:clamp(17px,2.2vw,20px);color:var(--mut);max-width:720px;margin:0 auto 28px}
+.cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.shot{margin:48px auto 0;max-width:1080px}
+.shot img{width:100%;border-radius:18px;display:block}
+section{padding:72px 0}
+h2{font-size:clamp(28px,4vw,40px);letter-spacing:-.02em;margin:0 0 12px;font-weight:600}
+.sub{color:var(--mut);max-width:700px;margin:0 0 36px;font-size:18px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px}
+.card .e{font-size:26px}
+.card h3{margin:10px 0 6px;font-size:18px;font-weight:600}
+.card p{margin:0;color:var(--mut);font-size:15px}
+.steps{counter-reset:s;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px}
+.step{position:relative;background:var(--soft);border-radius:16px;padding:22px 22px 22px 64px}
+.step:before{counter-increment:s;content:counter(s);position:absolute;left:20px;top:20px;width:30px;height:30px;border-radius:50%;background:var(--g);color:#fff;display:grid;place-items:center;font-weight:600;font-size:14px}
+.step b{display:block;margin-bottom:4px}
+.step span{color:var(--mut);font-size:15px}
+.gal{display:grid;grid-template-columns:repeat(auto-fit,minmax(440px,1fr));gap:20px}
+.gal figure{margin:0}
+.gal img{width:100%;border-radius:12px;border:1px solid var(--line);box-shadow:0 10px 30px rgba(10,40,30,.08);display:block}
+.gal figcaption{font-size:14px;color:var(--mut);margin-top:8px}
+pre{background:#0f1a15;color:#d8efe4;border-radius:14px;padding:20px 22px;overflow:auto;font:14px/1.7 ui-monospace,SFMono-Regular,Menlo,monospace}
+pre .c{color:#7fa596}
+.cmds{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:12px}
+.cmd{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.cmd code{font:600 14px ui-monospace,Menlo,monospace;color:var(--g2)}
+.cmd p{margin:4px 0 0;color:var(--mut);font-size:14px}
+.band{background:linear-gradient(135deg,var(--g),#0a4f35);color:#fff;border-radius:24px;padding:48px;text-align:center}
+.band h2{color:#fff}.band p{color:#d4efe2;max-width:640px;margin:0 auto 24px}
+.band .btn{border-color:#fff}
+footer{padding:40px 0;color:var(--mut);font-size:14px;border-top:1px solid var(--line)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px 24px;justify-content:space-between}
+@media (max-width:640px){nav a.l{display:none}.band{padding:32px 20px}}
+</style>
+</head>
+<body>
+<nav><div class="wrap"><img src="assets/icon.svg" alt=""><b>Control Room</b><span class="sp"></span>
+  <a class="l" href="#features">Features</a><a class="l" href="#how">How it works</a><a class="l" href="#install">Install</a>
+  <a class="btn" href="https://github.com/lakeba/claude-control-room">GitHub</a></div></nav>
+
+<header class="hero"><div class="wrap">
+  <img class="ic" src="assets/icon.svg" alt="Control Room icon">
+  <div><span class="pill">Free and open source · for Claude Code, the Claude app and claude.ai</span></div>
+  <h1>One page. Every decision. <em>Every Claude session</em> on the same plan.</h1>
+  <p class="lede">A live project board on claude.ai. You answer Claude's decisions, drop ideas and get mock-ups back, and send requests. Every Claude session working on your project keeps it current.</p>
+  <div class="cta">
+    <a class="btn p" href="demo/">Try the live demo →</a>
+    <a class="btn" href="#install">Install in a minute</a>
+    <a class="btn" href="https://github.com/lakeba/claude-control-room">★ Star on GitHub</a>
+  </div>
+  <a class="shot" href="demo/" style="display:block"><img src="assets/hero.png" alt="The Control Room: Today and Ideas screens"></a>
+</div></header>
+
+<section id="features"><div class="wrap">
+  <h2>Everything a project needs from you, in one place</h2>
+  <p class="sub">Working with Claude is a lead session, side sessions, a release console and you on your phone. Control Room gives them one source of truth.</p>
+  <div class="grid">
+    <div class="card"><div class="e">🧭</div><h3>Today</h3><p>What needs you right now: decisions, questions from Claude, ideas with options ready, and what changed since you last looked.</p></div>
+    <div class="card"><div class="e">✅</div><h3>Decisions</h3><p>Context, 2–4 options and Claude's suggestion. Tap an answer; it's saved in your own words.</p></div>
+    <div class="card"><div class="e">💡</div><h3>Ideas with mock-ups</h3><p>Drop an idea, get two or three options with pictures and a rough size. Choose with a comment. Only then is it built.</p></div>
+    <div class="card"><div class="e">🤝</div><h3>Many sessions, no collisions</h3><p>Sessions claim the card they work on and leave hand-over notes. "Working now" shows who's on what.</p></div>
+    <div class="card"><div class="e">🗂</div><h3>Work board</h3><p>Now · Waiting on others · Next · Done, with a next-step button on every open card.</p></div>
+    <div class="card"><div class="e">🔒</div><h3>Your yes, written down</h3><p>Anything that publishes, pushes, deletes or spends waits for your answer on the page, visible to everyone.</p></div>
+  </div>
+</div></section>
+
+<section id="how" style="background:#f3f7f5"><div class="wrap">
+  <h2>How it works</h2>
+  <p class="sub">No server, no build step. The board is a claude.ai artifact with its own database; Claude reads and writes it with the artifact tools.</p>
+  <div class="steps">
+    <div class="step"><b>Set it up</b><span>Run <code>/control-room setup</code>. Claude creates the page, private to you, and adds it to your CLAUDE.md.</span></div>
+    <div class="step"><b>Work as usual</b><span>Sessions put every decision, question and "your call" on the board as it comes up.</span></div>
+    <div class="step"><b>Answer on the page</b><span>Tap an option, choose a mock-up, send a request, from your desk or your phone.</span></div>
+    <div class="step"><b>"Check the Control Room"</b><span>Your main session picks up your answers and acts on them, within your project's rules.</span></div>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <h2>See it</h2>
+  <p class="sub">The demo board belongs to "Orbit", a made-up notes app. <a href="demo/">Open it and click around</a>: every button works.</p>
+  <div class="gal">
+    <figure><img src="assets/today.png" alt="Today"><figcaption><b>Today</b>: what needs you</figcaption></figure>
+    <figure><img src="assets/decisions.png" alt="Decisions"><figcaption><b>Decisions</b>: options and Claude's suggestion</figcaption></figure>
+    <figure><img src="assets/ideas.png" alt="Ideas"><figcaption><b>Ideas</b>: mock-ups, choose with a comment</figcaption></figure>
+    <figure><img src="assets/work.png" alt="Work"><figcaption><b>Work</b>: Now, Waiting, Next, Done</figcaption></figure>
+  </div>
+</div></section>
+
+<section id="install"><div class="wrap">
+  <h2>Install</h2>
+  <p class="sub">Claude Code, in two commands. Or upload the plugin file in the Claude app.</p>
+<pre><span class="c"># in Claude Code</span>
+/plugin marketplace add lakeba/claude-control-room
+/plugin install project-control-room@claude-control-room
+
+<span class="c"># then, in your project</span>
+/control-room setup</pre>
+  <p class="sub" style="margin-top:16px">Claude app: download <code>project-control-room.plugin</code> from the <a href="https://github.com/lakeba/claude-control-room/releases/latest">latest release</a> and upload it in Settings. You need claude.ai artifacts with a database, and Node 18+ to build the page.</p>
+  <h3 style="margin-top:36px">One command, seven options</h3>
+  <div class="cmds">
+    <div class="cmd"><code>/control-room check</code><p>One board pass now.</p></div>
+    <div class="cmd"><code>/control-room status</code><p>Read-only summary of what waits on you.</p></div>
+    <div class="cmd"><code>/control-room setup</code><p>Set up a new board.</p></div>
+    <div class="cmd"><code>/control-room upgrade</code><p>Latest template, on your yes.</p></div>
+    <div class="cmd"><code>/control-room clean</code><p>Delete done items older than 30 days, on your yes.</p></div>
+    <div class="cmd"><code>/control-room hourly on|off</code><p>An optional hourly check. Off by default.</p></div>
+  </div>
+</div></section>
+
+<section><div class="wrap"><div class="band">
+  <h2>Small, readable, and waiting for your first pull request</h2>
+  <p>One HTML template, a schema and a few Node scripts with no dependencies. Translations, a dark theme, accessibility and new status cards are great first contributions.</p>
+  <div class="cta"><a class="btn" href="https://github.com/lakeba/claude-control-room/blob/main/CONTRIBUTING.md">Read the contributing guide</a><a class="btn" href="https://github.com/lakeba/claude-control-room/issues">See open issues</a></div>
+</div></div></section>
+
+<footer><div class="wrap">
+  <span>Control Room · MIT License · Inter typeface under the SIL Open Font License</span>
+  <span>"Claude" is a trademark of Anthropic. Control Room is an independent project, not made by, affiliated with or endorsed by Anthropic.</span>
+</div></footer>
+</body>
+</html>

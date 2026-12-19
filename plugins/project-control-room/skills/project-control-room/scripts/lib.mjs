@@ -1,0 +1,38 @@
+// Shared helpers for the Control Room scripts. No dependencies beyond Node 18+.
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+export const SKILL_DIR = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+export const VERSION = fs.readFileSync(path.join(SKILL_DIR, 'VERSION'), 'utf8').trim();
+
+// Reads a project's board.json. Relative paths in it are taken from projectDir (or the file's own folder).
+export function loadConfig(file) {
+  const abs = path.resolve(file);
+  const c = JSON.parse(fs.readFileSync(abs, 'utf8'));
+  c.projectDir = path.resolve(path.dirname(abs), c.projectDir ?? '.');
+  c.configPath = abs;
+  c.inProject = (p) => (p ? path.resolve(c.projectDir, p) : null);
+  return c;
+}
+
+// Minimal flag parser: --key value, --flag, and positional arguments.
+export function args(argv = process.argv.slice(2)) {
+  const out = { _: [] };
+  for (let i = 0; i < argv.length; i++) {
+    const a = argv[i];
+    if (a.startsWith('--')) {
+      const k = a.slice(2);
+      if (i + 1 < argv.length && !argv[i + 1].startsWith('--')) out[k] = argv[++i];
+      else out[k] = true;
+    } else out._.push(a);
+  }
+  return out;
+}
+
+// Older boards wrote some fields differently; these read both forms (see assets/schema.md, "Older forms").
+export const listOf = (t) => (t.list === 'dropped' ? 'done' : t.list)
+  ?? (t.section === 'done' ? 'done' : t.section === 'waiting' || /^Your call/.test(t.title ?? '') ? 'waiting' : 'next'); // same mapping as the page
+export const reqBy = (r) => r.by ?? r.from ?? '';
+export const reqAt = (r) => r.at ?? r.created ?? '';
+export const oneLine = (s) => String(s ?? '').replace(/\s+/g, ' ').trim();

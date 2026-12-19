@@ -1,0 +1,11 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Questions and show-and-tell
+    url: https://github.com/lakeba/claude-control-room/discussions
+    about: Ask how to do something, or show your board (with made-up data).
+  - name: Security problem
+    url: https://github.com/lakeba/claude-control-room/security/advisories/new
+    about: Report it privately, please.
+  - name: Problem with Claude itself
+    url: https://support.anthropic.com
+    about: Claude, Claude Code and claude.ai are made by Anthropic.
