@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.5.8 (2027-01-02)
+- Links to single items: a board address ending in `#D47` opens decision D47; the id of a request, an idea or a work card works the same way. Clicking a decision puts its code in the page's address, so the link can be copied. An unknown id opens Today.
+- Fixed on phones: opening a decision that is further down than the 30 shown in the list now scrolls to its details.
+- The skill tells sessions to write references to board items as links, for example `[D47](<board address>#D47)`.
+- Page template 2.5.8.
+
 ## 2.5.7 (2026-12-20)
 - Idea mock-ups: the skill now says step by step how a session makes each option's mock-up and its picture (artifact, screenshot, `upload_asset`) when the owner ticked "Ask for mock-ups", and to write `imageNote` when a picture isn't possible instead of leaving it empty.
 - The page shows picture boxes only when mock-ups were asked for or an option has one; a box with only a mock-up link opens it; a missing picture says why (`imageNote`), or "Mock-up coming" while the idea is being explored. When mock-ups were asked for and none came, the idea says so above the options.

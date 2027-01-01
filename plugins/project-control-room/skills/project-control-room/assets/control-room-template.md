@@ -1,4 +1,4 @@
-# Control Room page template (version 2.5.7)
+# Control Room page template (version 2.5.8)
 
 This is the page Claude publishes as a project's Control Room. Use it exactly as it is, with three blanks filled in:
 
@@ -11,13 +11,13 @@ This is the page Claude publishes as a project's Control Room. Use it exactly as
 The page is everything between the opening line (four backticks and the word html) and the closing line (four backticks). Copy it with your file tools rather than retyping it, and never print it in chat.
 
 ````html
-<!doctype html><html><head><meta charset=utf8><meta name="control-room-version" content="2.5.7"><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!doctype html><html><head><meta charset=utf8><meta name="control-room-version" content="2.5.8"><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <title>{{PROJECT}} Control Room</title>
 <meta name="claude:search" content="{{SEARCH}}">
 <meta name="claude:viewport-fit-sides" content="cover">
 <style>
 
-/* The {{PROJECT}} Control Room: the project's one board (Control Room template 2.5.7). The data lives in this page's own database
+/* The {{PROJECT}} Control Room: the project's one board (Control Room template 2.5.8). The data lives in this page's own database
    (decisions, requests, tasks, status/now, quality/now, releases, links); Claude writes it as work happens, the owner
    answers decisions and sends requests here or from any Claude chat, the team reads. Developer-portal look.
    2.0: a side menu with one view at a time (Today, Decisions, Requests, Work, Quality, Releases, Links) and search across the board. */
@@ -274,7 +274,7 @@ dialog.askd::backdrop{background:rgb(10 20 15/.45)}
 
 <div class="app">
 <nav class="side" aria-label="Control Room">
-  <div class="brand"><span class="logo" id="logo" aria-hidden="true"></span><div><b>{{PROJECT}} <em>Control Room</em></b><span class="ver" title="Control Room template version">Control Room 2.5.7</span></div></div>
+  <div class="brand"><span class="logo" id="logo" aria-hidden="true"></span><div><b>{{PROJECT}} <em>Control Room</em></b><span class="ver" title="Control Room template version">Control Room 2.5.8</span></div></div>
   <div class="menu" id="menu" role="list"></div>
   <div class="live" id="live" hidden></div>
   <div class="sidefoot"><a href="#" id="news-show">What’s new</a></div>
@@ -287,7 +287,7 @@ dialog.askd::backdrop{background:rgb(10 20 15/.45)}
   <p class="preview" id="preview" hidden>Preview: no live data yet. Saving and requests work once this page is published with its database.</p>
 
   <section class="view" data-view="today" aria-labelledby="h-today">
-    <div class="news" id="news" hidden><div><b>New in Control Room 2.5.7</b><ul><li><b>Decisions</b> has three tabs (Waiting on you, In progress, Done), grouped by date; when nothing waits it says so and shows the latest.</li><li>Pictures on cards and idea options open in a <b>pop-up</b>; Esc or Close shuts it.</li><li><b>Choose this</b> on an idea, and the answer buttons on Today, now ask you to confirm before saving.</li><li><b>Ideas</b>: drop an idea; the main session answers with two or three options and mock-ups, and you choose the one to build. Ideas with options ready also show on Today.</li><li><b>Needs you</b> tiles open to show their full text and details, and links in them are clickable.</li><li>In <b>Decisions</b> the details box lines up with the decision you click.</li><li>A <b>menu</b> on the left: Today, Decisions, Requests, Work, Quality, Releases and Links, each on its own screen, with counts of what waits on you.</li><li><b>Today</b> puts everything that needs you in one list, where you can answer it, plus what happened since you last looked.</li><li><b>Search</b> at the top finds anything on the board.</li><li><b>Ask Claude</b> is on every screen. Requests read as conversations, and you can answer Claude's questions from the board.</li></ul></div><button type="button" id="news-ok">Got it</button></div>
+    <div class="news" id="news" hidden><div><b>New in Control Room 2.5.8</b><ul><li><b>Links to single items</b>: click a decision and copy the page’s address to share it; the link opens that decision. Requests, ideas and work cards have links too.</li><li><b>Decisions</b> has three tabs (Waiting on you, In progress, Done), grouped by date; when nothing waits it says so and shows the latest.</li><li>Pictures on cards and idea options open in a <b>pop-up</b>; Esc or Close shuts it.</li><li><b>Choose this</b> on an idea, and the answer buttons on Today, now ask you to confirm before saving.</li><li><b>Ideas</b>: drop an idea; the main session answers with two or three options and mock-ups, and you choose the one to build. Ideas with options ready also show on Today.</li><li><b>Needs you</b> tiles open to show their full text and details, and links in them are clickable.</li><li>In <b>Decisions</b> the details box lines up with the decision you click.</li><li>A <b>menu</b> on the left: Today, Decisions, Requests, Work, Quality, Releases and Links, each on its own screen, with counts of what waits on you.</li><li><b>Today</b> puts everything that needs you in one list, where you can answer it, plus what happened since you last looked.</li><li><b>Search</b> at the top finds anything on the board.</li><li><b>Ask Claude</b> is on every screen. Requests read as conversations, and you can answer Claude's questions from the board.</li></ul></div><button type="button" id="news-ok">Got it</button></div>
     <div class="vh"><div><h1 id="h-today">Today</h1><p class="line" id="nowline" hidden></p></div></div>
     <div class="today">
       <section class="band" aria-labelledby="h-needs"><h2 id="h-needs">Needs you <span class="n warn" id="n-needs">0</span></h2><div class="queue" id="queue"></div></section>
@@ -429,14 +429,39 @@ if (!lastSeen) lastSeen = Date.now() - 24 * 3600e3;
 setTimeout(() => { try { localStorage.setItem('cr-last-seen', String(Date.now())); } catch {} }, 15000);
 
 // ---- views and menu ----
+// A link can open one item: #D47, or the id of a request, an idea or a work card. It waits until the board has loaded.
+let want = null; const loaded = new Set();
+const setHash = (h) => { if (location.hash.slice(1) !== h) history.replaceState(null, '', '#' + h); };
+const linkId = (id) => /^[A-Za-z0-9-]+$/.test(id ?? '') && !VIEWS.some(([k]) => k === id) ? id : null;
+function findItem(h) {
+  const k = h.toLowerCase(), is = (x) => String(x ?? '').toLowerCase() === k;
+  const d = st.decisions.find((x) => is(x.code)); if (d) return ['decisions', d.code];
+  const i = st.ideas.find((x) => is(x.code) || is(x.id)); if (i) return ['ideas', i.id];
+  const r = st.requests.find((x) => is(x.id)); if (r) return ['requests', r.id];
+  const t = st.tasks.find((x) => is(x.id)); if (t) return ['work', t.title, t.id];
+  return null;
+}
+function openWanted(part) {
+  if (part) loaded.add(part);
+  if (!want) return;
+  const f = findItem(want);
+  if (f) { go(f[0] + ':' + f[1]); if (f[2]) { setHash(f[2]); requestAnimationFrame(() => { const c = document.querySelector(`details.task[data-id="${CSS.escape(f[2])}"]`); if (c) { c.open = true; c.scrollIntoView({ block: 'center' }); } }); } }
+  else if (loaded.size === 4) { want = null; setHash(st.view); }
+}
+function openHash(opts) {
+  const h = location.hash.slice(1);
+  if (!h || VIEWS.some(([k]) => k === h)) { show(h || 'today', opts); return; }
+  show('today', { ...opts, wait: h }); openWanted();
+}
 function show(v, opts = {}) {
+  want = opts.wait ?? null;
   if (!VIEWS.some(([k]) => k === v) && v !== 'search') v = 'today';
   if (v !== 'search') st.back = v;
   st.view = v;
   document.querySelectorAll('.view').forEach((s) => { s.hidden = s.dataset.view !== v; });
   renderMenu();
   if (!opts.keepScroll) window.scrollTo(0, 0);
-  if (v !== 'search' && location.hash.slice(1) !== v) history.replaceState(null, '', '#' + v);
+  if (v !== 'search' && !want) setHash(opts.hash ?? v);
 }
 const openDecsList = () => st.decisions.filter((d) => d.status === 'open' || needsOk(d));
 function needsList() {
@@ -462,7 +487,7 @@ function go(target) {
   if (v === 'ideas' && id) { const i = (st.ideas ?? []).find((x) => x.id === id); if (i) { st.itab = istage(i); st.itabSet = true; } renderIdeas(); }
   if (v === 'requests' && id) { const r = st.requests.find((x) => x.id === id); st.rtab = r?.status === 'done' ? 'done' : 'open'; openReq.add(id); renderRequests(); }
   st.gq = ''; $('gq').value = '';
-  show(v);
+  show(v, { hash: ['decisions', 'ideas', 'requests'].includes(v) ? linkId(id) : null });
   if (v === 'ideas' && id) requestAnimationFrame(() => document.querySelector(`[data-iid="${CSS.escape(id)}"]`)?.scrollIntoView({ block: 'start' }));
   if (v === 'requests' && id) requestAnimationFrame(() => document.querySelector(`details.req[data-id="${CSS.escape(id)}"]`)?.scrollIntoView({ block: 'center' }));
   if (v === 'decisions' && id) requestAnimationFrame(() => { document.querySelector(`[data-dsel="${CSS.escape(id)}"]`)?.scrollIntoView({ block: 'center' }); alignDetail(true); });
@@ -631,9 +656,10 @@ function renderDecisions() {
 // Line the details box up with the decision clicked in the list (side by side), or bring it into view when the layout stacks.
 function alignDetail(scroll) {
   const dd = $('ddetail'), btn = st.dec && document.querySelector(`[data-dsel="${CSS.escape(st.dec)}"]`);
-  if (!btn || dd.hidden) { dd.style.marginTop = '0px'; return; }
+  if (dd.hidden) { dd.style.marginTop = '0px'; return; }
   const stacked = getComputedStyle(dd.parentElement).gridTemplateColumns.split(' ').length < 2;
   if (stacked) { dd.style.marginTop = '0px'; if (scroll) dd.scrollIntoView({ behavior: 'smooth', block: 'start' }); return; }
+  if (!btn) { dd.style.marginTop = '0px'; return; }
   const off = Math.max(0, btn.getBoundingClientRect().top - $('dlist').getBoundingClientRect().top);
   dd.style.marginTop = off + 'px';
   if (scroll) { const r = dd.getBoundingClientRect(); if (r.top < 70 || r.top > window.innerHeight - 120) dd.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
@@ -907,7 +933,7 @@ document.addEventListener('click', async (e) => {
   const ire = e.target.closest('[data-ireopen]');
   if (ire) { const id = ire.dataset.ireopen, i = st.ideas.find((x) => x.id === id), m = msgFor(ire); if (!db || !i) return; ire.disabled = true;
     try { await db.doc('ideas/' + id).update({ status: (i.options ?? []).length ? 'ready' : 'new', notNowAt: null }); } catch { m.textContent = 'Not saved. Try again in a moment.'; ire.disabled = false; } return; }
-  const ds = e.target.closest('[data-dsel]'); if (ds) { st.dec = ds.dataset.dsel; renderDecisions(); document.querySelector(`[data-dsel="${CSS.escape(st.dec)}"]`)?.focus({ preventScroll: true }); alignDetail(true); return; }
+  const ds = e.target.closest('[data-dsel]'); if (ds) { st.dec = ds.dataset.dsel; setHash(linkId(st.dec) ?? 'decisions'); renderDecisions(); document.querySelector(`[data-dsel="${CSS.escape(st.dec)}"]`)?.focus({ preventScroll: true }); alignDetail(true); return; }
   const dt = e.target.closest('[data-dtab]'); if (dt) { st.dtab = dt.dataset.dtab; st.dtabSet = true; st.dq = ''; $('dq').value = ''; st.dlimit = 30; st.dec = null; $('ddetail').style.marginTop = '0px'; renderDecisions(); return; }
   if (e.target.closest('[data-dmore]')) { st.dlimit += 30; renderDecisions(); return; }
   const rt = e.target.closest('[data-rtab]'); if (rt) { st.rtab = rt.dataset.rtab; renderRequests(); return; }
@@ -991,7 +1017,7 @@ $('iform').addEventListener('submit', async (e) => {
   } catch { m.textContent = st.canWrite === false ? 'Only the owner can add ideas here.' : 'Not sent. Try again in a moment.'; }
   finally { b.disabled = false; }
 });
-window.addEventListener('hashchange', () => { const v = location.hash.slice(1); if (v && v !== st.view) show(v); });
+window.addEventListener('hashchange', () => { const v = location.hash.slice(1); if (v && v !== st.view) openHash(); });
 
 const useSnapshot = () => {
   if (SNAPSHOT) { Object.assign(st, SNAPSHOT); $('preview').hidden = false; all(); return; }
@@ -1009,21 +1035,21 @@ const useSnapshot = () => {
   const fail = (id) => () => { $(id).innerHTML = '<p class="note">This part couldn’t load. Reopen the page in a minute.</p>'; };
   db.doc('status/now').onSnapshot((d) => { clearTimeout(slow); st.now = d.exists ? d.data() : null; renderNow(); }, fail('now'));
   db.doc('quality/now').onSnapshot((d) => { st.quality = d.exists ? d.data() : null; renderQuality(); }, fail('scores'));
-  db.collection('decisions').onSnapshot((s) => { st.decisions = s.docs.map((d) => ({ code: d.id, ...d.data() })); renderDecisions(); if (st.view === 'search') renderSearch(); }, fail('dlist'));
-  db.collection('ideas').onSnapshot((s) => { st.ideas = s.docs.map((d) => ({ id: d.id, ...d.data() })); renderIdeas(); renderFeed(); }, () => {});
-  db.collection('requests').onSnapshot((s) => { st.requests = s.docs.map((d) => ({ id: d.id, ...d.data() })); renderRequests(); renderTasks(); renderFindings(); renderFeed(); }, fail('reqs'));
-  db.collection('tasks').onSnapshot((s) => { st.tasks = s.docs.map((d) => ({ id: d.id, ...d.data() })); renderTasks(); renderLive(); renderFeed(); }, fail('board'));
+  db.collection('decisions').onSnapshot((s) => { st.decisions = s.docs.map((d) => ({ code: d.id, ...d.data() })); renderDecisions(); if (st.view === 'search') renderSearch(); openWanted('decisions'); }, fail('dlist'));
+  db.collection('ideas').onSnapshot((s) => { st.ideas = s.docs.map((d) => ({ id: d.id, ...d.data() })); renderIdeas(); renderFeed(); openWanted('ideas'); }, () => {});
+  db.collection('requests').onSnapshot((s) => { st.requests = s.docs.map((d) => ({ id: d.id, ...d.data() })); renderRequests(); renderTasks(); renderFindings(); renderFeed(); openWanted('requests'); }, fail('reqs'));
+  db.collection('tasks').onSnapshot((s) => { st.tasks = s.docs.map((d) => ({ id: d.id, ...d.data() })); renderTasks(); renderLive(); renderFeed(); openWanted('tasks'); }, fail('board'));
   db.collection('releases').onSnapshot((s) => { st.releases = s.docs.map((d) => ({ id: d.id, ...d.data() })); renderReleases(); }, fail('rels'));
   db.collection('findings').onSnapshot((s) => { st.calls = Object.fromEntries(s.docs.map((d) => [d.id, d.data()])); renderFindings(); }, () => {});
   db.collection('sessions').onSnapshot((s) => { st.sessions = s.docs.map((d) => ({ id: d.id, ...d.data() })); renderNow(); }, () => {});
   db.doc('links/all').onSnapshot((d) => { st.links = d.exists ? d.data().items ?? [] : []; renderLinks(); }, () => {});
 })();
 $('logo').textContent = ('{{PROJECT}}'.startsWith('{{') ? 'C' : '{{PROJECT}}').trim().charAt(0).toUpperCase();
-show((location.hash.slice(1) || 'today'), { keepScroll: true });
+openHash({ keepScroll: true });
 loadFindings();
 all();
 (() => {
-  const seenItem = 'cr-news-seen', v = '2.5.7';
+  const seenItem = 'cr-news-seen', v = '2.5.8';
   let seen = null; try { seen = localStorage.getItem(seenItem); } catch {}
   $('news').hidden = seen === v;
   $('news-ok').onclick = () => { $('news').hidden = true; try { localStorage.setItem(seenItem, v); } catch {} };

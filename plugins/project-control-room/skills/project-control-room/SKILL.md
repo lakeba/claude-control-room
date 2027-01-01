@@ -85,6 +85,7 @@ This skill's files (Markdown and JSON only; there is nothing to install or run):
   - Once acted on: `status: "done"` with an `outcome`.
   - A teammate's answer (`byOwner: false`) waits for the owner's OK (`okAt`).
   - Never invent a decision or present a suggestion as the owner's.
+- **Refer to board items as links:** in chats, reports and hand-overs, write `[D47](<board address>#D47)`, not a bare "D47". The board address is `url` in `board.json`; after `#` goes a decision's code, or the id of a request, an idea or a work card. It opens that item on boards whose page is version 2.5.8 or later; older pages open Today.
 - **Dates are ISO** (`2026-12-08T03:56:00Z` or `2026-12-08`). Notes go in `detail`, never in a date field.
 - **TASKS.md is a copy:** rewrite it from the board as `reference/tasks-md.md` describes. Never edit it by hand.
 - **Rules first:** do only what `rules.md` allows. Nothing is sent, published, committed, pushed or deployed without the owner's yes for that action.
